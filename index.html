@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id" class="landing-snap">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNIX COST — Sistem Akuntansi Biaya Satuan &amp; Evaluasi Tarif Rumah Sakit</title>
+  <meta name="description" content="LUNIX COST membantu manajemen rumah sakit menghitung biaya satuan (unit cost) berbasis Laporan Operasional akrual, mengevaluasi KSO alat kesehatan, menyusun tarif Permenkes 85/2015, dan mengendalikan klaim JKN selaras KMK 346/2025.">
+  <meta name="theme-color" content="#FCFCFB">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LUNIX COST — Presisi Biaya Satuan Rumah Sakit">
+  <meta property="og:description" content="Perhitungan unit cost rumah sakit dua lapis berbasis akrual beserta monograf referensi metodologi dan regulasi nasional.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="readingProgressBar" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand-link" aria-label="Beranda LUNIX COST">
+        <span class="brand-monogram" aria-hidden="true">LX</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">LUNIX COST</span>
+          <span class="brand-tag">Hospital Cost Accounting</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Bagian">
+        <a href="#beranda" class="nav-link active" data-screen-nav="beranda">Ikhtisar</a>
+        <a href="#persoalan" class="nav-link" data-screen-nav="persoalan">Perspektif</a>
+        <a href="#arsitektur" class="nav-link" data-screen-nav="arsitektur">Arsitektur</a>
+        <a href="#simulasi" class="nav-link" data-screen-nav="simulasi">Simulasi</a>
+        <a href="#monograf" class="nav-link" data-screen-nav="monograf">Materi &amp; Sumber</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="materi.html" class="btn btn-secondary btn-sm btn-hide-mobile">
+          <span>Buku Panduan</span>
+          <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+          <span>Masuk ke Aplikasi</span>
+          <svg class="icon-launch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="#beranda" class="nav-link">01 — Ikhtisar Utama</a>
+      <a href="#persoalan" class="nav-link">02 — Perspektif Akuntansi</a>
+      <a href="#arsitektur" class="nav-link">03 — Arsitektur 2-Lapis</a>
+      <a href="#simulasi" class="nav-link">04 — Simulasi Interaktif</a>
+      <a href="#monograf" class="nav-link">05 — Materi &amp; Sumber Regulasi</a>
+      <a href="materi.html" class="nav-link">Buka Buku Panduan Utuh (Bab I–VI)</a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
+        <a href="materi.html" class="btn btn-secondary btn-sm" style="flex:1;">Baca Materi</a>
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="flex:1;">Masuk ke Aplikasi ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Right-Side 5-Screen Navigation Rail -->
+  <nav class="screen-rail" aria-label="Indeks Layar">
+    <a href="#beranda" class="rail-dot active" data-rail-target="beranda" title="01 — Ikhtisar Utama">01</a>
+    <a href="#persoalan" class="rail-dot" data-rail-target="persoalan" title="02 — Perspektif Akuntansi">02</a>
+    <a href="#arsitektur" class="rail-dot" data-rail-target="arsitektur" title="03 — Arsitektur 2-Lapis">03</a>
+    <a href="#simulasi" class="rail-dot" data-rail-target="simulasi" title="04 — Laboratorium Simulasi">04</a>
+    <a href="#monograf" class="rail-dot" data-rail-target="monograf" title="05 — Materi & Portal Aplikasi">05</a>
+  </nav>
+
+  <main>
+    <!-- ==================== SCREEN 01: MINIMALIST EXECUTIVE HERO ==================== -->
+    <section id="beranda" class="screen-section screen-hero" data-screen-id="beranda">
+      <div class="hero-nkri-bg" aria-hidden="true">
+        <img src="assets/img/nkri-outline.svg" alt="" width="1600" height="900">
+      </div>
+
+      <div class="container">
+        <div class="hero-center-wrap">
+          <div class="hero-kicker">
+            <span class="eyebrow-dot"></span>
+            <span>KMK 346/2025 • Permenkes 85/2015 • Akuntansi Akrual</span>
+          </div>
+
+          <h1 class="hero-display">
+            Presisi Biaya Satuan<br>untuk <span class="serif-accent">Rumah Sakit</span> Modern.
+          </h1>
+
+          <p class="hero-sub">
+            Menghubungkan Laporan Operasional akrual, alokasi <em>overhead</em> berlapis, evaluasi KSO, dan penyusunan tarif layanan dalam satu sistem yang siap diaudit.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+              <span>Masuk ke LUNIX COST</span>
+              <svg class="icon-launch" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a href="materi.html" class="btn btn-secondary btn-lg">
+              <span>Baca Materi &amp; Sumber</span>
+              <svg class="icon-shift" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="hero-pillar">
+              <strong>4 Metode Alokasi</strong>
+              <span>Step-Down, Double Dist. &amp; Reciprocal</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Dual-View BLU / BLUD</strong>
+              <span>Full Economic Cost &amp; Net BLUD Cost</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Konservasi 100%</strong>
+              <span>Toleransi selisih alokasi ≤ Rp 1</span>
+            </div>
+          </div>
+
+          <a href="#persoalan" class="scroll-cue">
+            <span>02 / Perspektif Akuntansi</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 02: TIGA TITIK KRUSIAL ==================== -->
+    <section id="persoalan" class="screen-section surface-white" data-screen-id="persoalan">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 02 / Perspektif Akuntansi Rumah Sakit</div>
+            <h2>Tiga titik krusial penentu sahihnya <em>unit cost</em>.</h2>
+            <p>Menghindari tiga kekeliruan metodologi yang paling sering mendistorsi usulan tarif dan evaluasi klaim JKN.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi.html#bab-3" class="btn btn-secondary btn-sm">
+              <span>Pelajari 6 Pagar Audit</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Buka Aplikasi</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="editorial-triad">
+          <article class="triad-card">
+            <div class="triad-num">01</div>
+            <h3>Basis Akrual LO, Bukan Kas LRA</h3>
+            <p>
+              Memasukkan Belanja Modal pembelian alat dari LRA sekaligus menghitung penyusutan aset akan menggandakan beban tahun berjalan. Rekonsiliasi wajib berpijak pada Laporan Operasional (LO) akrual sesuai SAP PP 71/2010.
+            </p>
+            <div class="triad-rule">Pagar Sistem: Rekonsiliasi LO &amp; pemisahan investasi AIC Cap-L.</div>
+          </article>
+
+          <article class="triad-card">
+            <div class="triad-num">02</div>
+            <h3>Koreksi Kapasitas Menganggur</h3>
+            <p>
+              Pada bangsal dengan hunian (BOR) rendah, membagi biaya tetap ke pasien aktual membuat tarif tampak mahal tidak wajar. Biaya ranjang kosong harus dipisahkan dari <em>Unit Cost Normatif</em> (BOR ideal 80%).
+            </p>
+            <div class="triad-rule">Pagar Sistem: Sandingan otomatis UC Aktual, Normatif &amp; Idle Cost.</div>
+          </article>
+
+          <article class="triad-card">
+            <div class="triad-num">03</div>
+            <h3>Isolasi Jasa Pelayanan &amp; KSO</h3>
+            <p>
+              Jasa pelayanan historis tidak boleh tercampur ke dalam Jasa Sarana saat menghitung persentase remunerasi baru, dan alat KSO milik vendor dilarang disusutkan sebagai aset rumah sakit.
+            </p>
+            <div class="triad-rule">Pagar Sistem: Kunci depresiasi KSO Rp 0 &amp; formula tepat 1/(1−p).</div>
+          </article>
+        </div>
+
+        <div class="section-action-bar" style="margin-top:24px; padding:16px 22px;">
+          <div class="section-action-copy">
+            <strong>Struktur Pusat Biaya 3-Tier (Overhead, Penunjang Medis Standalone, &amp; Klinis)</strong>
+            <span>Lihat bagaimana instalasi dikelompokkan agar bebas hitung ganda saat menyusun paket Clinical Pathway.</span>
+          </div>
+          <div class="section-action-btns">
+            <a href="materi.html#bab-2" class="btn btn-outline-teal btn-sm">
+              <span>Baca Struktur 3-Tier (Bab II)</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 03: ARSITEKTUR 2-LAPIS ==================== -->
+    <section id="arsitektur" class="screen-section surface-canvas" data-screen-id="arsitektur">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 03 / Arsitektur Metodologi</div>
+            <h2>Satu mesin perhitungan dua lapis yang utuh dan transparan.</h2>
+            <p>Menjaga sifat perilaku biaya, asal sumber dana, dan ketelitian matriks dari buku besar hingga tindakan medis.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi.html#bab-4" class="btn btn-secondary btn-sm">
+              <span>Bedah Rumus &amp; Matriks</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Masuk ke Workspace</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-7">
+            <div>
+              <div class="eyebrow">Lapis Pertama • Distribusi Overhead</div>
+              <h3>Empat metode alokasi berjalan serentak</h3>
+              <p>
+                Metode <em>Step-Down</em> (acuan <strong>KMK 346/2025</strong>) dijalankan berdampingan dengan <em>Double Distribution</em>, <em>Reciprocal Matrix</em>, dan <em>Direct</em> pada dataset yang sama untuk uji sensitivitas instan.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">Step-Down (KMK 346/2025)</span>
+                <span class="spec-pill">Double Distribution</span>
+                <span class="spec-pill">Reciprocal (I − Mᵀ)·C* = C⁽⁰⁾</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">5 Invarian Konservasi Otomatis</span>
+              <a href="materi.html#bab-4" class="btn btn-outline-teal btn-sm">
+                <span>Rumus Lapis 1</span>
+                <svg class="icon-shift" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-5 dark-panel">
+            <div>
+              <div class="eyebrow" style="color:#5EEAD4;">Konteks RS Pemerintah</div>
+              <h3>Dual-View: Full Cost vs Net BLUD</h3>
+              <p>
+                Memisahkan dana operasional BLUD/BLU dari subsidi gaji ASN (APBD/APBN) dan aset DAK/Hibah—menghasilkan acuan kendali klaim JKN sekaligus dasar Perda/Perkada Tarif.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">BLUD / BLU</span>
+                <span class="spec-pill">APBD / APBN</span>
+                <span class="spec-pill">DAK &amp; Hibah</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:#94A3B8;">Permendagri 79/2018 &amp; PMK 129/2020</span>
+              <a href="materi.html#bab-2" class="btn btn-ghost-dark btn-sm">
+                <span>Detail Pendanaan</span>
+                <svg class="icon-shift" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-6">
+            <div>
+              <div class="eyebrow">Lapis Kedua • Layanan &amp; KSO</div>
+              <h3>Homogen, RVU, TDABC &amp; 4 Skema KSO</h3>
+              <p>
+                Mendukung pembobotan <em>RVU</em> Kamar Operasi, tarif per menit kapasitas praktis <em>TDABC</em> (80%) di Radiologi/Lab, uji kelayakan KSO, hingga perbandingan <em>Clinical Pathway</em> vs INA-CBG/iDRG.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">RVU Bedah Sentral</span>
+                <span class="spec-pill">TDABC Menit Praktis</span>
+                <span class="spec-pill">Evaluasi Kontrak KSO</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">BEP, CRR &amp; Tarif Permenkes 85/2015</span>
+              <a href="materi.html#lapis-2" class="btn btn-outline-teal btn-sm">
+                <span>Metode Lapis 2</span>
+                <svg class="icon-shift" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-6">
+            <div>
+              <div class="eyebrow">Keamanan &amp; Tata Kelola Audit</div>
+              <h3>Transaksi atomik &amp; kunci periode SHA-256</h3>
+              <p>
+                Dilengkapi jurnal transaksi anti-data-separuh, 4 peran akses terpisah (<em>Admin, Tim Costing, Unit, Auditor</em>), kriptografi kredensial di Google Sheets, serta ekspor kertas kerja audit 5-tab.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">Anti-Partial Write</span>
+                <span class="spec-pill">4 Role RBAC</span>
+                <span class="spec-pill">Segel Periode SHA-256</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">Peta Dokumen 10 Bagian RS</span>
+              <a href="materi.html#bab-5" class="btn btn-secondary btn-sm">
+                <span>Sumber Data RS</span>
+                <svg class="icon-shift" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 04: LABORATORIUM SIMULASI ==================== -->
+    <section id="simulasi" class="screen-section surface-white" data-screen-id="simulasi">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 04 / Laboratorium Interaktif</div>
+            <h2>Uji langsung metode alokasi dan sensitivitas hunian bangsal.</h2>
+            <p>Angka terverifikasi dari mesin perhitungan LUNIX COST untuk mengamati dampak metode dan BOR secara instan.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi.html#studi-kasus" class="btn btn-secondary btn-sm">
+              <span>Studi Kasus Lengkap</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Hitung Data RS Anda</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="sandbox-shell">
+          <!-- Panel A -->
+          <div class="sandbox-panel">
+            <div class="eyebrow" style="margin-bottom:4px;">Lapis 1 • Total Anggaran RS Rp 800.000.000</div>
+            <h3>Perbandingan 4 Metode Overhead</h3>
+            <p class="sandbox-sub">
+              Awal: Manajemen Rp 100 Jt, IPS-RS Rp 60 Jt, Rajal Rp 200 Jt, Ranap Rp 440 Jt.
+            </p>
+
+            <div class="method-tabs" role="group" aria-label="Pilih metode alokasi overhead">
+              <button type="button" class="method-tab active" data-method-key="STEP_DOWN" aria-pressed="true">
+                Step-Down <small>Acuan KMK 346/2025</small>
+              </button>
+              <button type="button" class="method-tab" data-method-key="DOUBLE_DIST" aria-pressed="false">
+                Double Dist. <small>Alokasi 2 Tahap</small>
+              </button>
+              <button type="button" class="method-tab" data-method-key="RECIPROCAL" aria-pressed="false">
+                Reciprocal <small>Eliminasi Gauss</small>
+              </button>
+              <button type="button" class="method-tab" data-method-key="DIRECT" aria-pressed="false">
+                Direct <small>Alokasi Langsung</small>
+              </button>
+            </div>
+
+            <div class="alloc-result-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span id="simMethodCode" class="mono" style="font-size:11px; font-weight:700; color:var(--accent-deep);">STEP-DOWN (ACUAN KMK 346/2025)</span>
+                <span class="mono" style="font-size:11px; color:var(--ink-3);">Total: Rp 800.000.000</span>
+              </div>
+
+              <div class="alloc-bar-row">
+                <div class="alloc-bar-label">
+                  <span>Rawat Jalan (<span id="simP1Pct" class="mono">32,03%</span>)</span>
+                  <strong id="simP1Val" class="mono">Rp 256.250.000</strong>
+                </div>
+                <div class="alloc-bar-track">
+                  <div id="simP1Bar" class="alloc-bar-fill" style="width:32.03%;"></div>
+                </div>
+              </div>
+
+              <div class="alloc-bar-row">
+                <div class="alloc-bar-label">
+                  <span>Rawat Inap (<span id="simP2Pct" class="mono">67,97%</span>)</span>
+                  <strong id="simP2Val" class="mono">Rp 543.750.000</strong>
+                </div>
+                <div class="alloc-bar-track">
+                  <div id="simP2Bar" class="alloc-bar-fill secondary" style="width:67.97%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="simMethodNote" class="alloc-note">
+              Unit penunjang diurutkan dari cakupan layanan terluas (Manajemen lebih dulu, lalu IPS-RS). Setelah membagikan seluruh saldonya, unit penunjang ditutup sehingga alur audit sangat jernih.
+            </div>
+          </div>
+
+          <!-- Panel B -->
+          <div class="sandbox-panel">
+            <div class="eyebrow" style="margin-bottom:4px;">Lapis 2 • Bangsal Rawat Inap 40 Tempat Tidur</div>
+            <h3>BOR Aktual vs Normatif &amp; Tarif</h3>
+            <p class="sandbox-sub">
+              Biaya tetap Rp 3,504 Miliar/thn, variabel Rp 175.000/hari, BOR ideal 80% (11.680 hari).
+            </p>
+
+            <div class="slider-group" style="margin-bottom:12px;">
+              <div class="slider-head">
+                <label for="borRangeInput">Tingkat Keterisian Aktual (BOR)</label>
+                <span id="borRangeVal" class="slider-val">60% (8.760 hari rawat)</span>
+              </div>
+              <input type="range" id="borRangeInput" class="editorial-range" min="35" max="95" step="5" value="60">
+            </div>
+
+            <div class="slider-group" style="margin-bottom:10px;">
+              <div class="slider-head" style="margin-bottom:5px;">
+                <label for="jaspelPropSelect">Porsi Jasa Pelayanan (Permenkes 85/2015)</label>
+              </div>
+              <select id="jaspelPropSelect" style="width:100%; padding:8px 11px; border-radius:9px; border:1.5px solid var(--line-strong); font-family:inherit; font-size:13px; font-weight:600; background:var(--bg-canvas); color:var(--ink-1);">
+                <option value="0.35">35% Jasa Pelayanan : 65% Jasa Sarana</option>
+                <option value="0.40" selected>40% Jasa Pelayanan : 60% Jasa Sarana (Umum RSUD)</option>
+                <option value="0.44">44% Jasa Pelayanan : 56% Jasa Sarana</option>
+              </select>
+            </div>
+
+            <div class="sim-metrics-grid">
+              <div class="sim-metric">
+                <span>UC Aktual (Kapasitas Riil)</span>
+                <strong id="simUcActual">Rp 575.000</strong>
+              </div>
+              <div class="sim-metric accent">
+                <span>UC Normatif (BOR Ideal 80%)</span>
+                <strong id="simUcNorm">Rp 475.000</strong>
+              </div>
+              <div class="sim-metric">
+                <span>Kapasitas Menganggur / Hari</span>
+                <strong id="simIdleCost">+ Rp 100.000</strong>
+              </div>
+              <div class="sim-metric accent">
+                <span>Tarif Wajar (UC Norm ÷ (1−p))</span>
+                <strong id="simSuggestedTariff">Rp 791.667</strong>
+              </div>
+            </div>
+
+            <div id="simBorInsight" class="alloc-note" style="margin-top:10px;">
+              Pada BOR 60%, biaya tetap gedung dan alat terbebani ke jumlah pasien yang sedikit sehingga UC Aktual naik menjadi Rp 575.000/hari. Gunakan UC Normatif (Rp 475.000) sebagai dasar usulan tarif.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 05: MONOGRAF & PORTAL EKSEKUSI ==================== -->
+    <section id="monograf" class="screen-section surface-canvas screen-final" data-screen-id="monograf">
+      <div class="container" style="margin:auto;">
+        <div class="screen-top-row" style="margin-bottom:20px; padding-bottom:16px;">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 05 / Pustaka Metodologi &amp; Regulasi</div>
+            <h2>Enam bab panduan teknis beserta sumber hukum resmi.</h2>
+            <p>Pegangan bersama bagi Direksi, Tim Tarif, Komite Medik, Casemix, dan Satuan Pemeriksaan Intern (SPI).</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi.html" class="btn btn-primary btn-sm">
+              <span>Buka Buku Materi Utuh (Bab I–VI)</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="chapter-grid">
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab I — Fondasi Ekonomi</div>
+              <h3>Biaya Satuan vs Harga vs Tarif</h3>
+              <p>Membedakan biaya produksi riil, tarif internal Permenkes 85/2015, dan klaim paket JKN.</p>
+            </div>
+            <a href="materi.html#bab-1" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab I →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab II — Pusat Biaya</div>
+              <h3>Struktur 3-Tier &amp; Sumber Dana</h3>
+              <p>Klasifikasi unit kerja RS, perilaku biaya, serta pemisahan BLUD, APBD, dan DAK/Hibah.</p>
+            </div>
+            <a href="materi.html#bab-2" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab II →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab III — Kepatuhan Audit</div>
+              <h3>Enam Pagar Akuntansi Akrual</h3>
+              <p>Rekonsiliasi Laporan Operasional, Split FTE 100%, AIC Cap-L aset tua, &amp; isolasi KSO.</p>
+            </div>
+            <a href="materi.html#bab-3" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab III →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab IV — Model Matematika</div>
+              <h3>Rumus 2-Lapis, RVU &amp; TDABC</h3>
+              <p>Persamaan Step-Down KMK 346/2025, Reciprocal, kapasitas 80% TDABC, BEP, &amp; CP.</p>
+            </div>
+            <a href="materi.html#bab-4" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab IV →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab V — Panduan Lapangan</div>
+              <h3>Peta Sumber Data 10 Bagian RS</h3>
+              <p>Dokumen resmi yang diminta dari Keuangan, SDM, Aset, Farmasi (HPP), hingga Casemix.</p>
+            </div>
+            <a href="materi.html#bab-5" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Peta Sumber Data →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab VI — Dasar Hukum</div>
+              <h3>Regulasi Nasional &amp; Pustaka</h3>
+              <p>Rincian KMK 346/2025, UU 17/2023, Permenkes 85/2015, SAP, serta literatur WHO &amp; Harvard.</p>
+            </div>
+            <a href="materi.html#bab-6" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Daftar Sumber →</span></a>
+          </article>
+        </div>
+
+        <div class="compact-launch-bar">
+          <div>
+            <h3>Siap menjalankan perhitungan di aplikasi LUNIX COST?</h3>
+            <p>Masuk menggunakan akun resmi rumah sakit Anda atau buka monograf sebagai panduan pendamping.</p>
+          </div>
+          <div class="closing-actions">
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-on-dark">
+              <span>Masuk ke LUNIX COST</span>
+              <svg class="icon-launch" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a href="materi.html" class="btn btn-ghost-dark">
+              <span>Baca Materi Lengkap</span>
+              <svg class="icon-shift" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="screen-footer-inline">
+        <div class="container footer-inner">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="brand-monogram" style="width:26px; height:26px; font-size:11px; border-radius:7px;">LX</span>
+            <span><strong>LUNIX COST</strong> — Sistem Akuntansi Biaya Satuan &amp; Analitik Tarif Rumah Sakit</span>
+          </div>
+          <div class="footer-links">
+            <a href="#beranda">Atas ↑</a>
+            <a href="materi.html">Monograf Unit Cost</a>
+            <a href="materi.html#bab-5">Sumber Data</a>
+            <a href="materi.html#bab-6">Regulasi</a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer">Buka Aplikasi ↗</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

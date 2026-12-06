@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monograf &amp; Panduan Unit Cost Rumah Sakit — LUNIX COST</title>
+  <meta name="description" content="Panduan komprehensif perhitungan biaya satuan (unit cost) rumah sakit: struktur cost center 3-tier, 6 pagar akuntansi akrual, rumus Step-Down KMK 346/2025, Double Distribution, Reciprocal, RVU, TDABC, peta sumber data RS, serta rujukan regulasi resmi.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="readingProgressBar" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda LUNIX COST">
+        <span class="brand-monogram" aria-hidden="true">LX</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">LUNIX COST</span>
+          <span class="brand-tag">Hospital Cost Accounting</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="#bab-1" class="nav-link active">Monograf</a>
+        <a href="#bab-4" class="nav-link">Rumus &amp; Kasus</a>
+        <a href="#bab-5" class="nav-link">Sumber Data</a>
+        <a href="#bab-6" class="nav-link">Regulasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm btn-hide-mobile">
+          <span>← Halaman Utama</span>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+          <span>Masuk ke Aplikasi</span>
+          <svg class="icon-launch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="index.html" class="nav-link">← Kembali ke Beranda</a>
+      <a href="#bab-1" class="nav-link">Bab I — Fondasi Ekonomi &amp; Tarif</a>
+      <a href="#bab-2" class="nav-link">Bab II — Struktur Pusat Biaya 3-Tier</a>
+      <a href="#bab-3" class="nav-link">Bab III — Enam Pagar Akuntansi &amp; Audit</a>
+      <a href="#bab-4" class="nav-link">Bab IV — Metodologi 2-Lapis &amp; Rumus</a>
+      <a href="#bab-5" class="nav-link">Bab V — Peta Sumber Data RS</a>
+      <a href="#bab-6" class="nav-link">Bab VI — Regulasi &amp; Literatur Ilmiah</a>
+      <div style="display:flex; gap:10px; padding-top:8px;">
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="flex:1;">Buka Aplikasi LUNIX COST ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MONOGRAPH HERO ==================== -->
+  <section class="monograph-hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Pedoman Metodologi &amp; Referensi Regulasi</div>
+      <h1>Monograf Perhitungan Biaya Satuan (<em>Unit Cost</em>) Rumah Sakit</h1>
+      <p class="lead">
+        Panduan teknis bagi Direksi, Bagian Keuangan, Tim Penyusun Tarif, Casemix, dan Auditor Internal dalam merancang, mengumpulkan data, menghitung, serta menguji kelayakan biaya satuan pelayanan rumah sakit di Indonesia.
+      </p>
+
+      <div class="monograph-toolbar">
+        <div class="monograph-meta">
+          <span><strong>Cakupan:</strong> Bab I – Bab VI</span>
+          <span>•</span>
+          <span><strong>Acuan Utama:</strong> KMK 346/2025, Permenkes 85/2015 &amp; SAP PP 71/2010</span>
+          <span>•</span>
+          <span><strong>Profil:</strong> RS Pemerintah (BLU/BLUD) &amp; Umum</span>
+        </div>
+
+        <div class="section-action-btns">
+          <button type="button" data-print-page class="btn btn-secondary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Buka Workspace LUNIX COST</span>
+            <svg class="icon-launch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TWO-COLUMN MONOGRAPH BODY ==================== -->
+  <div class="container monograph-layout">
+    <!-- Sticky Scroll-Spy Sidebar -->
+    <aside class="toc-sidebar" aria-label="Daftar Isi Monograf">
+      <div class="toc-heading">Daftar Isi Monograf</div>
+      <ul class="toc-list">
+        <li><a href="#bab-1" class="toc-link active"><span class="toc-rom">I.</span><span>Fondasi Ekonomi, Biaya &amp; Tarif Layanan</span></a></li>
+        <li><a href="#bab-2" class="toc-link"><span class="toc-rom">II.</span><span>Pusat Biaya 3-Tier &amp; Sumber Pendanaan</span></a></li>
+        <li><a href="#bab-3" class="toc-link"><span class="toc-rom">III.</span><span>Enam Pagar Akuntansi &amp; Audit</span></a></li>
+        <li><a href="#bab-4" class="toc-link"><span class="toc-rom">IV.</span><span>Metodologi 2-Lapis, Rumus &amp; Studi Kasus</span></a></li>
+        <li><a href="#bab-5" class="toc-link"><span class="toc-rom">V.</span><span>Peta Sumber Data RS (10 Bagian)</span></a></li>
+        <li><a href="#bab-6" class="toc-link"><span class="toc-rom">VI.</span><span>Daftar Regulasi &amp; Literatur Ilmiah</span></a></li>
+      </ul>
+
+      <div class="toc-cta-box">
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="width:100%;">
+          <span>Masuk ke LUNIX COST</span>
+          <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="index.html#simulasi" class="btn btn-outline-teal btn-sm" style="width:100%;">
+          <span>Buka Simulator Ringkas</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Monograph Column -->
+    <main class="monograph-content">
+
+      <!-- ==================== BAB I ==================== -->
+      <article id="bab-1" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Pertama</span>
+          <h2>Fondasi Ekonomi: Membedakan Biaya Satuan, Harga Pokok, dan Tarif Layanan</h2>
+          <p class="chapter-subtitle">Memahami apa yang sesungguhnya diukur oleh <em>unit cost</em> dan mengapa angka ini menjadi jangkar pengambilan keputusan rumah sakit.</p>
+        </header>
+
+        <h3>1.1 Pengertian Biaya Satuan (<em>Unit Cost</em>)</h3>
+        <p>
+          Dalam akuntansi manajemen rumah sakit, <strong>biaya satuan (<em>unit cost</em>)</strong> adalah seluruh pengorbanan sumber daya ekonomi—baik biaya langsung di ruang tindakan maupun beban tidak langsung dari instalasi penunjang serta penyusutan gedung dan alat kesehatan—yang dikonsumsi untuk menghasilkan tepat <strong>satu satuan luaran layanan kesehatan</strong>. Satuan luaran ini dapat berupa satu hari rawat inap, satu kunjungan poliklinik spesialis, satu tindakan pembedahan <em>Sectio Caesarea</em>, atau satu pemeriksaan darah lengkap.
+        </p>
+
+        <div class="editorial-callout">
+          <strong>Prinsip Dasar Penelusuran Biaya</strong>
+          Unit cost bukan hasil menaksir biaya bahan habis pakai semata, dan bukan pula hasil menyalin tarif rumah sakit tetangga. Angka unit cost yang sahih harus diturunkan secara sistematis dari keseluruhan beban akrual rumah sakit dibagi volume aktivitas pelayanan pada periode yang sama.
+        </div>
+
+        <h3>1.2 Perbedaan Biaya Satuan, Tarif Internal RS, dan Klaim Paket JKN</h3>
+        <p>
+          Kerancuan diskusi di rapat manajemen sering terjadi karena istilah <em>biaya</em> dan <em>tarif</em> dipertukarkan begitu saja. Tabel berikut memisahkan ketiganya secara tegas:
+        </p>
+
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Instrumen Ekonomi</th>
+                <th>Hakikat &amp; Dasar Penetapan</th>
+                <th>Implikasi Manajerial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Biaya Satuan (<em>Unit Cost</em>)</strong></td>
+                <td>Biaya produksi riil internal rumah sakit untuk 1 layanan. Dipengaruhi oleh struktur beban, efisiensi kerja, dan tingkat hunian/utilisasi kapasitas (BOR).</td>
+                <td>Menjadi batas bawah evaluasi efisiensi. Hanya dapat diturunkan melalui perbaikan proses klinis, penghematan pengadaan, atau optimalisasi kapasitas.</td>
+              </tr>
+              <tr>
+                <td><strong>Tarif Layanan Internal RS</strong><br><span class="mono" style="font-size:12px;">Permenkes No. 85/2015</span></td>
+                <td>Besaran pungutan resmi atas layanan (<em>Jasa Sarana + Jasa Pelayanan</em>) yang ditetapkan melalui Perda/Perkada (RSUD BLUD), PMK (RS BLU), atau SK pemilik (RS Swasta).</td>
+                <td>Mempertimbangkan <em>unit cost</em>, daya beli masyarakat, kesinambungan layanan, kompetitor, dan kebijakan subsidi silang antar-kelas rawat.</td>
+              </tr>
+              <tr>
+                <td><strong>Tarif Klaim Paket JKN</strong><br><span class="mono" style="font-size:12px;">Permenkes No. 3/2023 • INA-CBG &amp; iDRG</span></td>
+                <td>Pembayaran prospektif per episode perawatan pasien berdasarkan pengelompokan diagnosis dan prosedur medis oleh penyelenggara jaminan kesehatan.</td>
+                <td>Jika jumlah seluruh <em>unit cost</em> tindakan dalam satu episode (<em>Clinical Pathway</em>) melebihi tarif klaim paket, rumah sakit menanggung defisit operasional.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.3 Lima Kegunaan Strategis bagi Manajemen Rumah Sakit</h3>
+        <ol>
+          <li><strong>Naskah Akademik Usulan Tarif (BLUD/BLU):</strong> Sesuai Pasal 81–83 Permendagri No. 79 Tahun 2018, usulan tarif layanan BLUD kepada Kepala Daerah wajib dilandasi perhitungan biaya per unit layanan yang dapat diuji secara objektif oleh tim penilai pemerintah daerah.</li>
+          <li><strong>Kendali Biaya di Era KRIS &amp; Transisi iDRG:</strong> Penerapan Kelas Rawat Inap Standar (KRIS) dan pemutakhiran sistem pengelompokan <em>Indonesian Diagnosis Related Groups (iDRG)</em> menuntut rumah sakit mengetahui secara persis titik impas biaya tiap diagnosis utama.</li>
+          <li><strong>Evaluasi Kontrak Kerja Sama Operasional (KSO):</strong> Mengukur apakah skema bagi hasil atau sewa per tes pada mesin CT-Scan, Laboratorium, dan Hemodialisis masih menyisakan margin sehat setelah memperhitungkan beban listrik, ruangan, dan perawat rumah sakit.</li>
+          <li><strong>Keadilan Remunerasi &amp; Jasa Pelayanan:</strong> Menjaga keseimbangan antara pemulihan biaya operasional sarana rumah sakit dengan kesejahteraan tenaga medis, keperawatan, dan penunjang.</li>
+          <li><strong>Pemetaan Kapasitas Menganggur (<em>Idle Capacity</em>):</strong> Membedakan inefisiensi yang disebabkan oleh pemborosan bahan medis dari tingginya biaya tetap akibat ruangan atau alat canggih yang jarang terpakai.</li>
+        </ol>
+
+        <div class="chapter-foot-nav">
+          <a href="#bab-2" class="btn btn-secondary btn-sm">
+            <span>Lanjut ke Bab II: Pusat Biaya 3-Tier</span>
+            <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Terapkan di LUNIX COST</span>
+            <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB II ==================== -->
+      <article id="bab-2" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Kedua</span>
+          <h2>Anatomi Pusat Biaya 3-Tier, Perilaku Biaya, dan Sumber Pendanaan</h2>
+          <p class="chapter-subtitle">Menata struktur organisasi rumah sakit menjadi peta aliran biaya yang bebas dari penghitungan ganda.</p>
+        </header>
+
+        <h3>2.1 Klasifikasi Unit Kerja ke dalam Tiga Tingkat (<em>3-Tier Cost Centers</em>)</h3>
+        <p>
+          Langkah pertama sebelum menyentuh angka keuangan adalah memetakan seluruh bagian dan instalasi rumah sakit ke dalam tiga kelompok pusat pertanggungjawaban biaya berdasarkan hubungannya dengan pasien:
+        </p>
+        <ul>
+          <li>
+            <strong>Tier 1 — Pusat Biaya Penunjang Non-Medis (<em>Indirect / Overhead Cost Centers</em>):</strong>
+            Unit yang menopang operasional rumah sakit secara keseluruhan tetapi tidak menerbitkan tagihan medis langsung kepada pasien. Mencakup Direksi &amp; Manajemen Umum, Bagian Keuangan, Kepegawaian &amp; Diklat, Instalasi SIMRS/IT, IPS-RS (Pemeliharaan Sarana), Sanitasi/IPAL &amp; Limbah B3, Laundry/Linen, CSSD (Sterilisasi Sentral), Dapur Gizi, serta Rekam Medis &amp; Pendaftaran. Pada akhir perhitungan Lapis 1, <strong>seluruh biaya Tier 1 wajib terdistribusi habis hingga bersaldo Rp 0</strong>.
+          </li>
+          <li>
+            <strong>Tier 2 — Pusat Biaya Penunjang Medis (<em>Intermediate / Ancillary Cost Centers</em>):</strong>
+            Instalasi yang melayani pemeriksaan diagnostik atau terapi penunjang atas permintaan klinisi, seperti Instalasi Laboratorium (PK/PA), Radiologi, dan Farmasi. Dalam arsitektur LUNIX COST, unit Tier 2 secara baku diperlakukan sebagai <strong><em>Standalone Product</em></strong>—artinya menerima alokasi <em>overhead</em> dari Tier 1 lalu menghitung biaya satuan per pemeriksaan Lab, foto Radiologi, atau resep tersendiri. Pendekatan ini sangat krusial agar biaya pemeriksaan Lab tidak terhitung dua kali ketika rumah sakit menyusun biaya paket <em>Clinical Pathway</em> rawat inap.
+          </li>
+          <li>
+            <strong>Tier 3 — Pusat Biaya Pelayanan Klinis Akhir (<em>Final / Production Cost Centers</em>):</strong>
+            Instalasi pelayanan langsung tempat pasien dirawat atau ditindak: IGD, Poliklinik Rawat Jalan (Umum, Gigi, Spesialis), Bangsal Rawat Inap per kelas/KRIS, Ruang Intensif (ICU/NICU/PICU/HCU), Instalasi Bedah Sentral (IBS/OK), Kamar Bersalin (VK), dan Hemodialisis.
+          </li>
+        </ul>
+
+        <h3>2.2 Perilaku Biaya dan Pemisahan Sumber Dana RS Pemerintah</h3>
+        <p>
+          Agar hasil alokasi dapat dipakai untuk menghitung titik impas (<em>Break-Even Point</em>) maupun kapasitas normatif, LUNIX COST menjaga pemisahan perilaku biaya dan asal pendanaan secara paralel sejak baris pertama:
+        </p>
+        <ul>
+          <li><strong>Biaya Tetap (<em>Fixed Cost</em>):</strong> Tidak berubah mengikuti fluktuasi kunjungan pasien dalam rentang kapasitas normal—misalnya gaji pokok pegawai tetap/ASN, beban penyusutan atau AIC gedung dan alat medis, serta biaya sewa bulanan tetap.</li>
+          <li><strong>Biaya Variabel (<em>Variable Cost</em>):</strong> Berubah searah dengan jumlah pasien atau tindakan—misalnya obat dan BMHP, reagen laboratorium, bahan makanan pasien, <em>fee-per-test</em> KSO, serta jasa pelayanan medis per tindakan.</li>
+          <li><strong>Biaya Semi-Variabel:</strong> Mengandung beban abodemen tetap ditambah pemakaian variabel, seperti tagihan listrik PLN, air bersih, dan insentif lembur pelayanan.</li>
+        </ul>
+
+        <div class="editorial-callout">
+          <strong>Kekhususan RS Pemerintah (BLU / BLUD): Full Economic Cost vs Net BLUD Cost</strong>
+          Di RSUD maupun RS Vertikal Kementerian, gaji ASN sering dibayar oleh APBD/APBN dan sebagian gedung/alkes berasal dari Dana Alokasi Khusus (DAK) atau Hibah. Jika komponen APBD dan DAK diabaikan, biaya satuan terlihat semu rendah dan merugikan RS saat berhadapan dengan evaluasi klaim JKN. Sebaliknya, ketika menyusun Perda/Perkada Tarif bagi masyarakat daerah, pemerintah daerah kerap mengecualikan subsidi gaji ASN. Oleh sebab itu, LUNIX COST menandai setiap pos biaya dengan kode sumber dana (<code>BLUD_BLU</code>, <code>APBD_APBN</code>, <code>DAK_HIBAH</code>) sehingga kedua angka unit cost tersedia serentak tanpa perlu membuat dua file terpisah.
+        </div>
+
+        <div class="chapter-foot-nav">
+          <a href="#bab-3" class="btn btn-secondary btn-sm">
+            <span>Lanjut ke Bab III: Enam Pagar Audit</span>
+            <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Kelola Cost Center di Aplikasi</span>
+            <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB III ==================== -->
+      <article id="bab-3" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Ketiga</span>
+          <h2>Enam Pagar Akuntansi &amp; Audit untuk Mencegah Distorsi Perhitungan</h2>
+          <p class="chapter-subtitle">Prinsip kehati-hatian yang wajib ditegakkan agar kertas kerja unit cost tahan terhadap pengujian auditor eksternal.</p>
+        </header>
+
+        <h3>3.1 Pagar Pertama: Wajib Rekonsiliasi ke Laporan Operasional (LO Akrual), Bukan LRA</h3>
+        <p>
+          Sesuai Standar Akuntansi Pemerintahan (PP No. 71 Tahun 2010, PSAP 12) dan Permendagri No. 79 Tahun 2018, entitas BLUD menyusun dua laporan yang berbeda basis: <strong>Laporan Realisasi Anggaran (LRA)</strong> berbasis kas dan <strong>Laporan Operasional (LO)</strong> berbasis akrual. Pengadaan mesin anestesi senilai Rp 2,4 miliar dicatat penuh sebagai <em>Belanja Modal</em> pada LRA tahun pembelian, sedangkan di LO dicatat bertahap sebagai <em>Beban Penyusutan</em> sepanjang masa manfaatnya.
+        </p>
+
+        <div class="editorial-callout warn">
+          <strong>Larangan Keras Audit (Anti Double-Counting Modal)</strong>
+          Jangan pernah memasukkan pos Belanja Modal dari LRA ke dalam biaya operasional sekaligus menghitung penyusutan atau <em>Annualized Investment Cost (AIC)</em> daftar aset tetap. Gunakan selalu Laporan Operasional (LO) sebagai jangkar rekonsiliasi utama.
+        </div>
+
+        <h3>3.2 Pagar Kedua: Pembagian Waktu Kerja Efektif (<em>Split FTE</em> = 100%)</h3>
+        <p>
+          Seorang dokter spesialis bedah atau anestesi hampir tidak pernah bekerja hanya di satu ruang. Dalam sepekan, waktu efektifnya terbagi antara Poliklinik Spesialis, Instalasi Bedah Sentral, Visite Bangsal Rawat Inap, dan jaga konsulen IGD. Membebankan 100% gaji pokok dan tunjangan dokter tersebut hanya ke Poliklinik akan mendistorsi biaya poliklinik sekaligus membuat biaya kamar operasi tampak lebih murah dari kenyataan. LUNIX COST mewajibkan alokasi proporsi <em>Full-Time Equivalent (FTE)</em> lintas unit berjumlah tepat <strong>100,00%</strong> untuk setiap kelompok SDM.
+        </p>
+
+        <h3>3.3 Pagar Ketiga: Pemisahan Jasa Sarana &amp; Jasa Pelayanan (Aljabar Proporsi Eksak)</h3>
+        <p>
+          Permenkes No. 85 Tahun 2015 menetapkan bahwa tarif rumah sakit terdiri atas <strong>Jasa Sarana</strong> dan <strong>Jasa Pelayanan</strong>, serta Pasal 20 ayat (2) mengamanatkan perhitungan jasa pelayanan yang adil dan setara untuk jenis tindakan yang sama. Apabila rumah sakit ingin menetapkan porsi Jasa Pelayanan sebesar <em>p</em> (misalnya 40%) dari Tarif Total, kesalahan umum yang sering terjadi di lembar kerja manual adalah mengalikan biaya sarana dengan <code>(1 + 0,40)</code>—yang justru menghasilkan porsi jasa pelayanan hanya 28,57% dari tarif akhir. Rumus aljabar yang tepat adalah:
+        </p>
+
+        <div class="formula-card">
+          <div class="formula-label">Rumus Tarif Berbasis Proporsi Jasa Pelayanan (Permenkes 85/2015)</div>
+          <div class="formula-math">Tarif Usulan = [ UC Jasa Sarana Murni × (1 + m) ] ÷ (1 − p)</div>
+          <div class="formula-legend">
+            <strong>Keterangan:</strong> <code>UC Jasa Sarana Murni</code> = biaya satuan tanpa komponen jasa pelayanan historis; <code>m</code> = margin pengembangan/subsidi silang sarana; <code>p</code> = target proporsi Jasa Pelayanan terhadap tarif akhir (0 ≤ p &lt; 1). Contoh: jika UC Sarana = Rp 330.000, m = 0%, dan p = 40%, maka Tarif = 330.000 ÷ 0,60 = <strong>Rp 550.000</strong> (Jasa Pelayanan tepat 40% = Rp 220.000).
+          </div>
+        </div>
+
+        <h3>3.4 Pagar Keempat: Kebijakan Aset Tua (<em>t &gt; L</em>) melalui <em>AIC Cap-L</em></h3>
+        <p>
+          Banyak rumah sakit daerah mengoperasikan gedung bangsal atau instrumen bedah yang secara pembukuan telah melewati masa manfaat akuntansi (usia pakai <em>t</em> lebih besar dari umur ekonomis <em>L</em>), sehingga nilai beban penyusutan garis lurusnya tercatat Rp 0. Jika angka Rp 0 ini dipakai mentah-mentah untuk menyusun tarif, rumah sakit tidak akan memiliki cadangan dana ketika alat tersebut rusak dan harus diganti. Sebaliknya, rumus <em>Annualized Investment Cost (AIC)</em> klasik tanpa batas usia akan melambungkan faktor inflasi <code>(1 + i)ᵗ</code> secara eksponensial pada gedung berusia 30 tahun.
+        </p>
+
+        <div class="formula-card">
+          <div class="formula-label">Annualized Investment Cost dengan Batas Usia Manfaat (AIC Cap-L)</div>
+          <div class="formula-math">AIC = [ IIC × (1 + i)^t_eff ] ÷ L ,   dengan   t_eff = min(t , L)</div>
+          <div class="formula-legend">
+            <strong>Keterangan:</strong> <code>IIC</code> = nilai perolehan awal aset (<em>Initial Investment Cost</em>); <code>i</code> = laju inflasi tahunan rata-rata; <code>t</code> = usia pakai aset saat ini; <code>L</code> = masa manfaat ekonomis baku. LUNIX COST menyediakan perbandingan berdampingan antara Penyusutan Garis Lurus SAP dan AIC Cap-L.
+          </div>
+        </div>
+
+        <h3>3.5 Pagar Kelima &amp; Keenam: Isolasi Alat KSO Vendor &amp; Uji Konservasi 100%</h3>
+        <ul>
+          <li><strong>Larangan Penyusutan Aset KSO:</strong> Peralatan yang ditempatkan pihak ketiga melalui perjanjian Kerja Sama Operasional (CT-Scan, <em>chemistry analyzer</em>, mesin hemodialisis) bukan milik rumah sakit. Beban depresiasinya dikunci pada <strong>Rp 0</strong>, sedangkan pembayarannya ditelusuri sesuai empat skema kontrak KSO: (1) sewa tetap bulanan, (2) biaya per pemeriksaan (<em>fee-per-test</em>) beserta penalti volume minimum, (3) bagi hasil persentase tarif (<em>revenue sharing</em>), atau (4) kombinasi hibrida.</li>
+          <li><strong>Konservasi Biaya Total:</strong> Jumlah biaya seluruh unit pelayanan akhir pasca-alokasi wajib sama persis dengan jumlah biaya awal rumah sakit sebelum alokasi (toleransi pembulatan maksimum Rp 1), tanpa kebocoran akibat alokasi ke diri sendiri (<em>self-allocation</em>) maupun pembagi <em>cost driver</em> bernilai nol.</li>
+        </ul>
+
+        <div class="chapter-foot-nav">
+          <a href="#bab-4" class="btn btn-secondary btn-sm">
+            <span>Lanjut ke Bab IV: Rumus 2-Lapis &amp; Studi Kasus</span>
+            <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Uji Rekonsiliasi di Aplikasi</span>
+            <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB IV ==================== -->
+      <article id="bab-4" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Keempat</span>
+          <h2>Metodologi Matematis 2-Lapis &amp; Studi Kasus Angka Terverifikasi</h2>
+          <p class="chapter-subtitle">Penurunan persamaan Lapis 1 (distribusi overhead) dan Lapis 2 (pembebanan aktivitas ke tindakan medis).</p>
+        </header>
+
+        <h3>4.1 Lapis Pertama: Empat Metode Distribusi Biaya Overhead</h3>
+        <p>
+          Tujuan Lapis Pertama adalah memindahkan seluruh saldo biaya dari unit penunjang ke unit penghasil layanan sesuai dasar alokasi (<em>cost driver</em>) yang paling mencerminkan hubungan sebab-akibat—seperti luas lantai (m²) untuk kebersihan dan penyusutan gedung, jumlah SDM efektif (FTE) untuk manajemen dan kepegawaian, kiloWatt-jam (kWh) untuk listrik, kilogram cucian untuk laundry, serta jumlah porsi untuk instalasi gizi.
+        </p>
+
+        <div class="formula-card">
+          <div class="formula-label">1. Metode Step-Down (Acuan Baku KMK No. HK.01.07/MENKES/346/2025)</div>
+          <div class="formula-math">B_j ← B_j + B_i × ( d_ij ÷ Σ_{k &gt; i} d_ik ) ,   untuk setiap j &gt; i</div>
+          <div class="formula-legend">
+            Unit penunjang diurutkan dari indeks <code>i = 1</code> (unit yang melayani unit lain paling banyak, umumnya Manajemen/Direksi) ke bawah. Setelah unit ke-<code>i</code> membagikan saldonya, unit tersebut ditutup (saldo akhir = 0) dan tidak menerima alokasi balik dari unit di bawahnya.
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">2. Metode Double Distribution &amp; 3. Metode Reciprocal (Matriks Simultan)</div>
+          <div class="formula-math">Double Dist.:  Tahap 1 alokasi ke (S \ {i}) ∪ P   →   Tahap 2 alokasi sisa saldo S khusus ke P<br>Reciprocal  :  ( I − Mᵀ ) · C* = C⁽⁰⁾   →   Alokasi akhir ke unit produksi j = Σ_i m_ij · C_i*</div>
+          <div class="formula-legend">
+            <strong>Double Distribution</strong> (lazim pada literatur FKM UI) menangkap interaksi timbal balik antar-penunjang dalam dua tahap beruntun. <strong>Reciprocal Method</strong> menyelesaikan interaksi timbal balik penuh secara simultan menggunakan eliminasi Gauss dengan <em>partial pivoting</em>.
+          </div>
+        </div>
+
+        <h3 id="studi-kasus">4.2 Studi Kasus Terverifikasi Lapis 1 (Total Biaya RS Rp 800,00 Juta)</h3>
+        <p>
+          Misalkan sebuah rumah sakit memiliki dua unit penunjang—<strong>S1 Manajemen</strong> (biaya awal Rp 100 Juta; proporsi layanan ke S2=10%, P1=30%, P2=60%) dan <strong>S2 IPS-RS</strong> (biaya awal Rp 60 Juta; proporsi layanan ke S1=20%, P1=25%, P2=55%)—serta dua unit klinis <strong>P1 Rawat Jalan</strong> (Rp 200 Juta) dan <strong>P2 Rawat Inap</strong> (Rp 440 Juta). Hasil eksak keempat metode pada mesin LUNIX COST adalah:
+        </p>
+
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Metode Alokasi Lapis 1</th>
+                <th class="num">Akhir P1 Rawat Jalan</th>
+                <th class="num">Akhir P2 Rawat Inap</th>
+                <th class="num">Total Biaya Terkonservasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Step-Down Method</strong> <em>(KMK 346/2025)</em></td>
+                <td class="num">Rp 256.250.000</td>
+                <td class="num">Rp 543.750.000</td>
+                <td class="num"><strong>Rp 800.000.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Double Distribution</strong> <em>(2 Tahap)</em></td>
+                <td class="num">Rp 255.750.000</td>
+                <td class="num">Rp 544.250.000</td>
+                <td class="num"><strong>Rp 800.000.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Reciprocal Matrix</strong> <em>(Eliminasi Gauss)</em></td>
+                <td class="num">Rp 255.714.286</td>
+                <td class="num">Rp 544.285.714</td>
+                <td class="num"><strong>Rp 800.000.000</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Direct Distribution</strong> <em>(Langsung)</em></td>
+                <td class="num">Rp 255.833.333</td>
+                <td class="num">Rp 544.166.667</td>
+                <td class="num"><strong>Rp 800.000.000</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="lapis-2">4.3 Lapis Kedua: Homogen Normatif, RVU, dan TDABC</h3>
+        <p>
+          Setelah setiap unit pelayanan klinis dan penunjang medis menerima total biaya penuh dari Lapis 1, pembebanan ke masing-masing tindakan medis dilakukan dengan salah satu dari tiga metode sesuai sifat heterogenitas layanannya:
+        </p>
+
+        <div class="formula-card">
+          <div class="formula-label">A. Layanan Homogen (Aktual vs Normatif BOR) — Rawat Inap &amp; Poliklinik</div>
+          <div class="formula-math">UC Aktual   = ( TFC ÷ Q_aktual ) + ( TVC ÷ Q_aktual )<br>UC Normatif = ( TFC ÷ Q_ideal_BOR ) + ( TVC ÷ Q_aktual )<br>Idle Capacity Cost per Satuan = UC Aktual − UC Normatif</div>
+          <div class="formula-legend">
+            <strong>Contoh:</strong> Bangsal 40 TT memiliki TFC = Rp 3,504 Miliar/tahun, biaya variabel Rp 175.000/hari, BOR aktual 60% (8.760 hari), dan standar BOR ideal 80% (11.680 hari). Maka <code>UC Aktual = Rp 575.000/hari</code>, <code>UC Normatif = Rp 475.000/hari</code>, dan biaya kapasitas menganggur tercatat transparan sebesar <strong>Rp 100.000/hari rawat</strong>.
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">B. Metode RVU (Relative Value Unit) — Kamar Operasi / Tindakan Berjenjang</div>
+          <div class="formula-math">Tarif Pool per RVU = Total Pool Biaya Tidak Langsung Unit ÷ Σ ( Volume_k × Bobot_RVU_k )<br>UC Tindakan k      = ( Bobot_RVU_k × Tarif Pool per RVU ) + BMHP Langsung_k + Jaspel_k</div>
+          <div class="formula-legend">
+            <strong>Contoh:</strong> Instalasi Bedah Sentral memiliki <em>cost pool</em> bersama Rp 1,20 Miliar dengan 200 operasi kecil (RVU 1), 150 operasi sedang (RVU 2), dan 50 operasi khusus (RVU 4) → total bobot tertimbang = 700 RVU. Nilai 1 RVU = <strong>Rp 1.714.285,71</strong>, sehingga operasi khusus menyerap overhead 4× lebih besar daripada operasi kecil secara proporsional.
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">C. Time-Driven Activity-Based Costing / TDABC (KMK 346/2025) — Radiologi &amp; Lab</div>
+          <div class="formula-math">Kapasitas Praktis (Menit) = Kapasitas Waktu Teoritis × 80%<br>Capacity Cost Rate (CCR)  = Total Biaya Sumber Daya Unit ÷ Kapasitas Praktis (Menit)<br>UC Tindakan k             = ( Durasi Menit_k × CCR ) + BMHP/Reagen_k + Biaya KSO_k + Jaspel_k</div>
+          <div class="formula-legend">
+            <strong>Contoh (Kaplan &amp; Anderson; KMK 346/2025):</strong> Ruang Radiologi memiliki total biaya bersama Rp 600 Juta/tahun dengan kapasitas teoritis 120.000 menit. Kapasitas praktis (80% setelah jeda persiapan alat &amp; pergantian pasien) = 96.000 menit → <code>CCR = Rp 6.250/menit</code>. Tindakan Foto Thorax berdurasi 12 menit dengan BHP Rp 25.000 dan jasa baca dokter Rp 35.000 menghasilkan <code>UC = (12 × 6.250) + 25.000 + 35.000 = Rp 135.000</code>.
+          </div>
+        </div>
+
+        <h3>4.4 Analisis Titik Impas (BEP), CRR, dan <em>Clinical Pathway</em> vs JKN</h3>
+        <p>
+          Di hilir perhitungan, LUNIX COST menyusun tiga indikator kelayakan finansial: (1) <strong><em>Cost Recovery Rate (CRR)</em></strong> yaitu rasio pendapatan terhadap biaya penuh, (2) <strong><em>Break-Even Point (BEP)</em></strong> volume minimal layanan <code>TFC ÷ (Tarif − VC)</code> dengan deteksi dini apabila tarif di bawah biaya variabel per pasien, serta (3) <strong>Evaluasi Paket <em>Clinical Pathway</em></strong> yang menjumlahkan <em>unit cost</em> lintas instalasi (IGD + Kamar Operasi + Hari Rawat KRIS + Pemeriksaan Lab + Paket Obat) untuk disandingkan langsung terhadap tarif klaim INA-CBG maupun skema transisi iDRG.
+        </p>
+
+        <div class="chapter-foot-nav">
+          <a href="#bab-5" class="btn btn-secondary btn-sm">
+            <span>Lanjut ke Bab V: Peta Sumber Data RS</span>
+            <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Jalankan 4 Metode di LUNIX COST</span>
+            <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB V ==================== -->
+      <article id="bab-5" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Kelima</span>
+          <h2>Peta Sumber Data Rumah Sakit (10 Bagian &amp; Instalasi Pengampu)</h2>
+          <p class="chapter-subtitle">Daftar periksa praktis mengenai data apa yang diperlukan, dari bagian mana diperoleh, dan dokumen resmi apa yang menjadi rujukan audit.</p>
+        </header>
+
+        <p>
+          Kualitas perhitungan biaya satuan ditentukan oleh ketepatan dokumen sumber. Gunakan penyaring bagian di bawah ini saat tim <em>costing</em> menyusun surat permintaan data internal rumah sakit:
+        </p>
+
+        <div class="filter-pills" role="group" aria-label="Saring sumber data berdasarkan bagian">
+          <button type="button" class="filter-pill active" data-source-filter="ALL">Semua Bagian (10)</button>
+          <button type="button" class="filter-pill" data-source-filter="KEUANGAN">Keuangan &amp; KSO</button>
+          <button type="button" class="filter-pill" data-source-filter="SDM">SDM &amp; Remunerasi</button>
+          <button type="button" class="filter-pill" data-source-filter="ASET">Aset &amp; IPS-RS</button>
+          <button type="button" class="filter-pill" data-source-filter="PENUNJANG">Farmasi &amp; Penunjang</button>
+          <button type="button" class="filter-pill" data-source-filter="KLINIS">Rekam Medis &amp; Klinis</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Unit / Bagian Pengampu</th>
+                <th>Variabel &amp; Data yang Diambil</th>
+                <th>Dokumen Sumber Resmi</th>
+                <th>Catatan Kehati-hatian Audit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-source-cat="KEUANGAN">
+                <td><strong>1. Bagian Keuangan &amp; Akuntansi</strong></td>
+                <td>Realisasi beban operasional tahunan, utilitas, pemeliharaan, dan angka target rekonsiliasi.</td>
+                <td>Laporan Operasional (LO Akrual) Audited, Buku Besar (BAS Permendagri 90/2019 / SAK).</td>
+                <td>Keluarkan beban luar biasa non-operasional; pisahkan tegas dari Belanja Modal LRA.</td>
+              </tr>
+              <tr data-source-cat="SDM">
+                <td><strong>2. Bagian Kepegawaian / SDM</strong></td>
+                <td>Gaji pokok &amp; tunjangan ASN (APBD/APBN), gaji pegawai BLUD/kontrak, serta pembagian jam kerja.</td>
+                <td>Rekap Daftar Gaji ASN, Payroll BLUD, SK Penempatan &amp; Jadwal Dinas Dokter/Perawat.</td>
+                <td>Pastikan dokter dan petugas lintas instalasi dipecah proporsi FTE-nya hingga berjumlah 100%.</td>
+              </tr>
+              <tr data-source-cat="ASET">
+                <td><strong>3. Bagian Aset / Umum (BMD/BMN)</strong></td>
+                <td>Inventaris gedung, alat kesehatan, kendaraan, dan perangkat IT beserta tahun &amp; nilai perolehan.</td>
+                <td>Kartu Inventaris Barang (KIB A–E), Laporan BMD (SIMDA/SIPD) atau SIMAK-BMN.</td>
+                <td>Masukkan aset yang berasal dari DAK/Hibah agar <em>Full Economic Cost</em> utuh; pisahkan alat vendor KSO.</td>
+              </tr>
+              <tr data-source-cat="PENUNJANG">
+                <td><strong>4. Instalasi Farmasi &amp; Gudang Logistik</strong></td>
+                <td>Pemakaian obat, BMHP, reagen laboratorium, film/kontras radiologi, dan gas medis per ruang.</td>
+                <td>Laporan Mutasi Distribusi Barang per Instalasi pada SIMRS Logistik &amp; Faktur Pembelian.</td>
+                <td><strong>Wajib menggunakan Harga Pokok Pembelian (HPP + PPN)</strong>, bukan harga jual tarif ke pasien.</td>
+              </tr>
+              <tr data-source-cat="KEUANGAN">
+                <td><strong>5. PPK / Pengadaan &amp; Pengelola KSO</strong></td>
+                <td>Skema pembayaran alat KSO (sewa tetap, <em>fee-per-test</em>, bagi hasil) dan target kuota minimum.</td>
+                <td>Naskah Perjanjian Kerja Sama (PKS) KSO aktif &amp; Berita Acara Rekonsiliasi Tagihan Vendor.</td>
+                <td>Catat batas minimum tes bulanan untuk mendeteksi beban penalti kapasitas kurang pakai.</td>
+              </tr>
+              <tr data-source-cat="SDM">
+                <td><strong>6. Tim Remunerasi &amp; Jasa Pelayanan</strong></td>
+                <td>Realisasi jasa pelayanan medis langsung per tindakan dan distribusi poin remunerasi tidak langsung.</td>
+                <td>Perkada/SK Direktur tentang Remunerasi &amp; Rekapitulasi Pembagian Jasa Pelayanan.</td>
+                <td>Pisahkan dari akun Jasa Sarana agar tidak terhitung ganda pada saat simulasi tarif baru.</td>
+              </tr>
+              <tr data-source-cat="KLINIS">
+                <td><strong>7. Instalasi Rekam Medis &amp; SIMRS</strong></td>
+                <td>Jumlah kunjungan poliklinik, hari rawat inap per kelas, jumlah TT, BOR, ALOS, dan volume tindakan.</td>
+                <td>Laporan RL 1–5 Kemenkes, Sensus Harian Rawat Inap, &amp; Rekapitulasi Tindakan SIMRS.</td>
+                <td>Uji silang antara sensus harian bangsal dengan rekap billing SIMRS sebelum mengunci volume.</td>
+              </tr>
+              <tr data-source-cat="ASET">
+                <td><strong>8. Instalasi IPS-RS &amp; SIMRS/IT</strong></td>
+                <td>Luas lantai per ruangan (m²), estimasi beban daya listrik (kWh), frekuensi perbaikan, &amp; titik jaringan IT.</td>
+                <td>Gambar <em>As-Built Drawing</em> / Denah Ruangan RS, Audit Daya Panel, &amp; Log <em>Work Order</em> IPS-RS.</td>
+                <td>Perbarui luas lantai apabila terdapat alih fungsi bangsal (misalnya penyesuaian ruang KRIS).</td>
+              </tr>
+              <tr data-source-cat="PENUNJANG">
+                <td><strong>9. Gizi, Laundry, CSSD &amp; Kesling</strong></td>
+                <td>Distribusi porsi makan pasien, kilogram linen bersih, jumlah set instrumen steril, &amp; timbulan limbah B3.</td>
+                <td>Buku Register Distribusi Bulanan masing-masing instalasi &amp; Manifest Limbah B3.</td>
+                <td>Bila pencatatan per ruang belum terdigitalisasi penuh, lakukan studi sampling 1–3 bulan representatif.</td>
+              </tr>
+              <tr data-source-cat="KLINIS">
+                <td><strong>10. Komite Medik, Keperawatan &amp; Casemix</strong></td>
+                <td>Standar waktu tindakan (menit TDABC), pembobotan tingkat kesulitan (RVU), &amp; rincian <em>Clinical Pathway</em>.</td>
+                <td>Dokumen Panduan Praktik Klinis (PPK) / <em>Clinical Pathway</em> RS &amp; Data Klaim INA-CBG/iDRG.</td>
+                <td>Validasi durasi menit tindakan dan standar BMHP bersama Dokter Penanggung Jawab Pelayanan (DPJP).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-foot-nav">
+          <a href="#bab-6" class="btn btn-secondary btn-sm">
+            <span>Lanjut ke Bab VI: Regulasi &amp; Pustaka</span>
+            <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+            <span>Input Data ke LUNIX COST</span>
+            <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB VI ==================== -->
+      <article id="bab-6" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Keenam</span>
+          <h2>Daftar Sumber Regulasi Nasional &amp; Literatur Ilmiah</h2>
+          <p class="chapter-subtitle">Seluruh dasar hukum aktif dan pustaka akademik yang melandasi rancang bangun metodologi LUNIX COST.</p>
+        </header>
+
+        <h3>6.1 Dasar Hukum &amp; Regulasi Nasional Republik Indonesia</h3>
+        <div class="ref-list">
+          <div class="ref-item">
+            <span class="ref-code">KMK No. HK.01.07/MENKES/346/2025</span>
+            <h4 class="ref-title">Keputusan Menteri Kesehatan RI tentang Pedoman Penghitungan Biaya Satuan (Unit Cost) Pelayanan di Rumah Sakit</h4>
+            <p class="ref-desc">Kementerian Kesehatan Republik Indonesia (2025). Menjadi pedoman teknis nasional terkini yang mengatur tahapan penentuan pusat biaya, pemilihan metode distribusi <em>top-down</em> (<em>Step-Down</em>) dan penghitungan <em>bottom-up</em> berbasis waktu aktivitas (<em>Time-Driven Activity-Based Costing / TDABC</em>) di rumah sakit.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">UU No. 17 Tahun 2023</span>
+            <h4 class="ref-title">Undang-Undang Republik Indonesia tentang Kesehatan</h4>
+            <p class="ref-desc">Lembaran Negara RI Tahun 2023 Nomor 105, Tambahan Lembaran Negara Nomor 6887. Mengatur prinsip tata kelola penyelenggaraan rumah sakit, transparansi pembiayaan kesehatan, dan akuntabilitas pengelolaan fasilitas pelayanan kesehatan.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Permenkes No. 85 Tahun 2015</span>
+            <h4 class="ref-title">Peraturan Menteri Kesehatan RI tentang Pola Tarif Nasional Rumah Sakit</h4>
+            <p class="ref-desc">Berita Negara RI Tahun 2016 Nomor 9. Mengatur komponen pembentuk tarif rumah sakit yang terdiri atas <strong>Jasa Sarana</strong> dan <strong>Jasa Pelayanan</strong> berbasis biaya satuan, termasuk ketentuan Pasal 20 ayat (2) tentang keadilan perhitungan jasa pelayanan antar-kelas perawatan.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Permenkes No. 3 Tahun 2023 &amp; Perpres No. 59 Tahun 2024</span>
+            <h4 class="ref-title">Standar Tarif Pelayanan Kesehatan dalam Penyelenggaraan Program Jaminan Kesehatan, KRIS &amp; Transisi iDRG</h4>
+            <p class="ref-desc">Kementerian Kesehatan RI (2023) &amp; Peraturan Presiden RI (2024). Menetapkan struktur tarif klaim paket INA-CBG bagi rumah sakit mitra BPJS Kesehatan, standar fasilitas Kelas Rawat Inap Standar (KRIS), serta landasan transisi menuju pengelompokan klinis berbasis biaya domestik (<em>Indonesian Diagnosis Related Groups / iDRG</em>).</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">PP No. 71 Tahun 2010</span>
+            <h4 class="ref-title">Peraturan Pemerintah RI tentang Standar Akuntansi Pemerintahan (SAP Berbasis Akrual)</h4>
+            <p class="ref-desc">Khususnya Pernyataan Standar Akuntansi Pemerintahan (PSAP) Nomor 12 tentang <em>Laporan Operasional</em> dan PSAP Nomor 07 tentang <em>Akuntansi Aset Tetap</em>—menjadi dasar wajib penggunaan beban akrual dan penyusutan aset tetap dalam rekonsiliasi biaya rumah sakit pemerintah.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Permendagri No. 79 Tahun 2018 &amp; Permendagri No. 90 Tahun 2019</span>
+            <h4 class="ref-title">Badan Layanan Umum Daerah (BLUD) &amp; Kodefikasi Akun Keuangan Daerah</h4>
+            <p class="ref-desc">Kementerian Dalam Negeri RI. Pasal 81–83 Permendagri 79/2018 mengamanatkan bahwa penetapan Peraturan Kepala Daerah tentang tarif layanan RSUD BLUD wajib memperhitungkan biaya per unit layanan, kontinuitas pengembangan layanan, daya beli masyarakat, asas keadilan, dan kompetisi yang sehat.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">PMK No. 129/PMK.05/2020 jo. PMK No. 202/PMK.05/2022</span>
+            <h4 class="ref-title">Peraturan Menteri Keuangan RI tentang Pedoman Pengelolaan Badan Layanan Umum (BLU)</h4>
+            <p class="ref-desc">Kementerian Keuangan RI. Mengatur tata kelola keuangan rumah sakit vertikal pemerintah berstatus BLU, termasuk penyusunan tarif layanan berbasis akuntansi biaya, penilaian Kerja Sama Operasional (KSO) pemanfaatan aset/alat, dan sistem remunerasi.</p>
+          </div>
+        </div>
+
+        <h3>6.2 Literatur Akademik &amp; Pedoman Metodologi Internasional</h3>
+        <div class="ref-list">
+          <div class="ref-item">
+            <span class="ref-code">WHO Manual • Shepard, Hodgkin &amp; Anthony (2000)</span>
+            <h4 class="ref-title">Analysis of Hospital Costs: A Manual for Managers</h4>
+            <p class="ref-desc">World Health Organization (WHO), Geneva. Rujukan klasik internasional mengenai identifikasi pusat biaya rumah sakit, pemilihan <em>allocation statistics (cost drivers)</em>, tahapan distribusi <em>Step-Down</em>, serta metode penghitungan biaya modal tahunan (<em>annualized capital cost</em>).</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Harvard Business Press • Kaplan &amp; Anderson (2004, 2007)</span>
+            <h4 class="ref-title">Time-Driven Activity-Based Costing: A Simpler and More Powerful Path to Higher Profits</h4>
+            <p class="ref-desc">Kaplan, R. S., &amp; Anderson, S. R. <em>Harvard Business Review</em>, 82(11), 131–138 (2004) dan buku teks Harvard Business School Press (2007). Sumber primer konsep <em>Capacity Cost Rate (CCR)</em> per menit kapasitas praktis (80%–85% waktu kerja teoritis) dan persamaan waktu (<em>time equations</em>) pada layanan kesehatan yang kompleks.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">FKM Universitas Indonesia • Gani, Ascobat (1996 / Modul Costing RS)</span>
+            <h4 class="ref-title">Analisis Biaya Rumah Sakit: Metode Double Distribution &amp; Perhitungan Biaya Satuan Normatif</h4>
+            <p class="ref-desc">Fakultas Kesehatan Masyarakat Universitas Indonesia (FKM UI), Depok. Rujukan akademik utama di Indonesia yang mempopulerkan metode <em>Double Distribution</em> dua tahap, koreksi tingkat hunian ideal (<em>Unit Cost Normatif</em>), serta formula <em>Annualized Investment Cost (AIC)</em> pada fasilitas kesehatan pemerintah.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Oxford University Press • Drummond et al. (2015)</span>
+            <h4 class="ref-title">Methods for the Economic Evaluation of Health Care Programmes (4th Edition)</h4>
+            <p class="ref-desc">Drummond, M. F., Sculpher, M. J., Claxton, K., Stoddart, G. L., &amp; Torrance, G. W. Oxford University Press. Landasan teoretis pembedaan biaya ekonomi penuh (<em>full economic opportunity cost</em>—termasuk hibah dan donasi) terhadap biaya kas finansial dalam evaluasi program kesehatan.</p>
+          </div>
+
+          <div class="ref-item">
+            <span class="ref-code">Health Policy and Planning • Conteh &amp; Walker (2004)</span>
+            <h4 class="ref-title">Cost and Unit Cost Calculations Using Step-Down Accounting</h4>
+            <p class="ref-desc">Conteh, L., &amp; Walker, D. <em>Health Policy and Planning</em>, 19(2), 127–135, Oxford Academic. Mengulas ketelitian urutan alokasi pusat biaya penunjang dan analisis sensitivitas dalam studi biaya layanan rumah sakit di negara berkembang.</p>
+          </div>
+        </div>
+
+        <div class="chapter-foot-nav">
+          <button type="button" data-print-page class="btn btn-secondary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Cetak Monograf (PDF)</span>
+          </button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="index.html" class="btn btn-outline-teal btn-sm">
+              <span>← Kembali ke Halaman Utama</span>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Buka Aplikasi LUNIX COST</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Closing Banner Inside Monograph -->
+      <div class="closing-banner" style="margin-top:12px;">
+        <div>
+          <div class="eyebrow" style="color:#5EEAD4;"><span class="eyebrow-dot" style="background:#5EEAD4;"></span> Siap Diterapkan</div>
+          <h2>Mulai perhitungan pada aplikasi LUNIX COST.</h2>
+          <p>
+            Seluruh pagar rekonsiliasi, keempat metode alokasi Lapis 1, metode RVU &amp; TDABC, serta evaluasi KSO pada monograf ini telah terotomasi penuh di dalam workspace aplikasi.
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-lg">
+            <span>Masuk ke Aplikasi</span>
+            <svg class="icon-launch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="brand-monogram" style="width:30px; height:30px; font-size:12px; border-radius:8px;">LX</span>
+        <span><strong>LUNIX COST</strong> — Monograf &amp; Sistem Akuntansi Biaya Satuan Rumah Sakit</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#simulasi">Simulator</a>
+        <a href="#bab-1">Ke Atas ↑</a>
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer">Buka Aplikasi ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
