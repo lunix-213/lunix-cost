@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monograf &amp; Dasar Hukum Clinical Pathway Rumah Sakit — LUNIX PATHWAY</title>
-  <meta name="description" content="Panduan lengkap penyusunan Clinical Pathway rumah sakit, standar akreditasi STARKES KMK 1128/2022, hirarki PNPK-PPK-CP (Permenkes 1438/2010), integrasi Unit Cost vs INA-CBG/iDRG, audit varians EPA, dan privasi RM UU PDP.">
+  <title>Monograf &amp; Panduan Praktik Clinical Pathway RSUD BLUD — LUNIX PATHWAY</title>
+  <meta name="description" content="Panduan lengkap penyusunan dan audit Clinical Pathway RSUD Pemerintah BLUD (Bab I–VIII): perbandingan PNPK-PPK-CP-SPO, standar STARKES KMK 1128/2022, contoh matriks Hari 1–3, integrasi Unit Cost vs INA-CBG/iDRG, panduan 5 tahap di LUNIX PATHWAY, checklist kesiapan, glosarium, FAQ, dan 9 dasar hukum.">
   <meta name="theme-color" content="#FFFFFF">
 
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -30,17 +30,17 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="clinical-pathway.html" class="nav-link">Beranda CP</a>
-        <a href="#cp-bab-1" class="nav-link active">Panduan CP</a>
-        <a href="#cp-bab-3" class="nav-link">Matriks 5 Tahap</a>
-        <a href="#cp-bab-5" class="nav-link">Audit Varians</a>
-        <a href="#cp-bab-6" class="nav-link">Dasar Hukum</a>
         <a href="index.html" class="nav-link">LUNIX Cost</a>
+        <a href="clinical-pathway.html" class="nav-link">Clinical Pathway</a>
+        <a href="materi.html" class="nav-link">Materi Unit Cost</a>
+        <a href="materi-cp.html" class="nav-link active">Materi CP</a>
+        <a href="simulasi.html" class="nav-link">Lab Simulasi</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="clinical-pathway.html" class="btn btn-secondary btn-sm btn-hide-mobile">
-          <span>← Halaman CP</span>
+        <a href="simulasi.html#lab-cp-priority" class="btn btn-secondary btn-sm btn-hide-mobile">
+          <span>Lab Simulasi CP</span>
+          <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
         <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
           <span>Masuk ke Aplikasi</span>
@@ -53,14 +53,17 @@
     </div>
 
     <div id="mobileNavDrawer" class="mobile-nav-drawer">
-      <a href="clinical-pathway.html" class="nav-link">← Kembali ke Beranda CP</a>
-      <a href="#cp-bab-1" class="nav-link">Bab I — Hirarki PNPK, PPK &amp; CP</a>
-      <a href="#cp-bab-2" class="nav-link">Bab II — Standar STARKES TKRS &amp; PMKP</a>
-      <a href="#cp-bab-3" class="nav-link">Bab III — Skema 5 Tahap &amp; Matriks PPA</a>
-      <a href="#cp-bab-4" class="nav-link">Bab IV — Biaya Paket vs Klaim JKN</a>
-      <a href="#cp-bab-5" class="nav-link">Bab V — Audit Varians &amp; Privasi UU PDP</a>
-      <a href="#cp-bab-6" class="nav-link">Bab VI — 9 Dasar Hukum &amp; Rujukan Ilmiah</a>
-      <a href="index.html" class="nav-link">Beralih ke LUNIX COST</a>
+      <a href="clinical-pathway.html" class="nav-link">← Beranda LUNIX PATHWAY</a>
+      <a href="#cp-bab-1" class="nav-link">Bab I — Hirarki PNPK, PPK, CP &amp; SPO</a>
+      <a href="#cp-bab-2" class="nav-link">Bab II — Standar STARKES &amp; Skoring 5 Prioritas</a>
+      <a href="#cp-bab-3" class="nav-link">Bab III — 3 Mode Waktu &amp; Contoh Matriks Hari 1–3</a>
+      <a href="#cp-bab-4" class="nav-link">Bab IV — Biaya Paket, Fornas &amp; Klaim JKN</a>
+      <a href="#cp-bab-5" class="nav-link">Bab V — Audit Varians EPA &amp; Privasi UU PDP</a>
+      <a href="#cp-bab-6" class="nav-link">Bab VI — Registri 9 Dasar Hukum &amp; Rujukan</a>
+      <a href="#cp-bab-7" class="nav-link">Bab VII — Panduan 5 Tahap, 5 Role &amp; Sync Cost</a>
+      <a href="#cp-bab-8" class="nav-link">Bab VIII — Checklist STARKES, Glosarium &amp; FAQ</a>
+      <a href="simulasi.html#lab-cp-priority" class="nav-link">Buka Laboratorium 6 Simulasi Interaktif</a>
+      <a href="materi.html" class="nav-link">Beralih ke Materi Unit Cost</a>
       <div style="display:flex; gap:10px; padding-top:8px;">
         <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="flex:1;">Buka LUNIX PATHWAY ↗</a>
       </div>
@@ -70,25 +73,28 @@
   <!-- ==================== MONOGRAPH HERO ==================== -->
   <section class="monograph-hero">
     <div class="container">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> Pedoman Operasional &amp; Registri Regulasi</div>
-      <h1>Monograf Penyusunan &amp; Audit <em>Clinical Pathway</em> Rumah Sakit</h1>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Pedoman Operasional, Praktik Aplikasi &amp; Registri Regulasi</div>
+      <h1>Monograf &amp; Panduan Praktik <em>Clinical Pathway</em> RSUD BLUD</h1>
       <p class="lead">
-        Rujukan praktis bagi Kelompok Staf Medis (KSM), Komite Medik, Komite Keperawatan, Instalasi Farmasi, Tim Casemix, dan PMKP dalam merancang alur klinis terintegrasi yang selaras dengan akreditasi STARKES Kemenkes dan kendali biaya JKN.
+        Panduan mudah dipahami bagi KSM, Komite Medik, Keperawatan, Farmasi, Gizi, Casemix, dan PMKP dalam merancang alur klinis multi-profesi, menyandingkan biaya paket dengan klaim JKN, serta memenuhi telusur akreditasi STARKES Kemenkes.
       </p>
 
       <div class="monograph-toolbar">
         <div class="monograph-meta">
-          <span><strong>Cakupan:</strong> Bab I – Bab VI</span>
+          <span><strong>Cakupan:</strong> Bab I – Bab VIII</span>
           <span>•</span>
-          <span><strong>Acuan Utama:</strong> STARKES KMK 1128/2022, Permenkes 1438/2010 &amp; UU 17/2023</span>
+          <span><strong>Profil Utama:</strong> RSUD Pemerintah BLUD</span>
           <span>•</span>
-          <span><strong>Privasi:</strong> UU PDP No. 27/2022</span>
+          <span><strong>Acuan:</strong> STARKES KMK 1128/2022, Permenkes 1438/2010, UU 17/2023 &amp; UU PDP 27/2022</span>
         </div>
 
         <div class="section-action-btns">
+          <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm">
+            <span>Coba 3 Lab Simulasi CP →</span>
+          </a>
           <button type="button" data-print-page class="btn btn-secondary btn-sm">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Cetak / Simpan PDF</span>
+            <span>Cetak / PDF</span>
           </button>
           <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
             <span>Buka LUNIX PATHWAY</span>
@@ -102,21 +108,26 @@
   <!-- ==================== TWO-COLUMN MONOGRAPH BODY ==================== -->
   <div class="container monograph-layout">
     <aside class="toc-sidebar" aria-label="Daftar Isi Panduan CP">
-      <div class="toc-heading">Daftar Isi Panduan</div>
+      <div class="toc-heading">Daftar Isi Panduan (Bab I–VIII)</div>
       <ul class="toc-list">
-        <li><a href="#cp-bab-1" class="toc-link active"><span class="toc-rom">I.</span><span>Hirarki PNPK, PPK &amp; Clinical Pathway</span></a></li>
-        <li><a href="#cp-bab-2" class="toc-link"><span class="toc-rom">II.</span><span>Standar Akreditasi STARKES Kemenkes</span></a></li>
-        <li><a href="#cp-bab-3" class="toc-link"><span class="toc-rom">III.</span><span>Skema 5 Tahap &amp; Matriks PPA</span></a></li>
-        <li><a href="#cp-bab-4" class="toc-link"><span class="toc-rom">IV.</span><span>Kendali Biaya Paket, Fornas &amp; JKN</span></a></li>
-        <li><a href="#cp-bab-5" class="toc-link"><span class="toc-rom">V.</span><span>Audit Varians &amp; Privasi RM UU PDP</span></a></li>
-        <li><a href="#cp-bab-6" class="toc-link"><span class="toc-rom">VI.</span><span>9 Dasar Hukum &amp; Rujukan Ilmiah</span></a></li>
+        <li><a href="#cp-bab-1" class="toc-link active"><span class="toc-rom">I.</span><span>Hirarki PNPK, PPK, CP &amp; SPO</span></a></li>
+        <li><a href="#cp-bab-2" class="toc-link"><span class="toc-rom">II.</span><span>STARKES TKRS, PMKP 7 &amp; 5 Prioritas</span></a></li>
+        <li><a href="#cp-bab-3" class="toc-link"><span class="toc-rom">III.</span><span>3 Mode Waktu &amp; Contoh Matriks PPA</span></a></li>
+        <li><a href="#cp-bab-4" class="toc-link"><span class="toc-rom">IV.</span><span>Biaya Paket, Fornas &amp; Klaim JKN</span></a></li>
+        <li><a href="#cp-bab-5" class="toc-link"><span class="toc-rom">V.</span><span>Audit Varians EPA &amp; Privasi UU PDP</span></a></li>
+        <li><a href="#cp-bab-6" class="toc-link"><span class="toc-rom">VI.</span><span>9 Dasar Hukum &amp; Peta Fitur</span></a></li>
+        <li><a href="#cp-bab-7" class="toc-link"><span class="toc-rom">VII.</span><span>Panduan 5 Tahap, 5 Role &amp; Sync Cost</span></a></li>
+        <li><a href="#cp-bab-8" class="toc-link"><span class="toc-rom">VIII.</span><span>Checklist STARKES, Glosarium &amp; FAQ</span></a></li>
       </ul>
 
       <div class="toc-cta-box">
+        <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm" style="width:100%;">
+          <span>Latihan di Lab Simulasi CP →</span>
+        </a>
         <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="width:100%;">
           <span>Masuk LUNIX PATHWAY ↗</span>
         </a>
-        <a href="materi.html" class="btn btn-outline-teal btn-sm" style="width:100%;">
+        <a href="materi.html" class="btn btn-secondary btn-sm" style="width:100%;">
           <span>Monograf Unit Cost →</span>
         </a>
       </div>
@@ -124,242 +135,667 @@
 
     <main class="monograph-content">
 
-      <!-- BAB I -->
+      <!-- ==================== BAB I ==================== -->
       <article id="cp-bab-1" class="chapter-section">
         <header class="chapter-header">
           <span class="chapter-num">Bab Pertama</span>
           <h2>Esensi Clinical Pathway &amp; Hirarki Standar Pelayanan Kedokteran</h2>
-          <p class="chapter-subtitle">Menempatkan Alur Klinis Terintegrasi secara tepat di bawah PNPK dan PPK sesuai Permenkes No. 1438/2010.</p>
+          <p class="chapter-subtitle">Memahami bedanya PNPK, PPK, Clinical Pathway, dan SPO secara jernih sebelum tim mulai menyusun dokumen.</p>
         </header>
 
-        <h3>1.1 Pengertian Operasional Clinical Pathway</h3>
+        <div class="lab-badge-row" style="margin-bottom:16px;">
+          <span class="law-tag">Permenkes 1438/2010</span>
+          <span class="law-tag">Permenkes 755/2011</span>
+          <span class="law-tag">UU No. 17 Tahun 2023</span>
+        </div>
+
+        <h3>1.1 Pengertian Clinical Pathway dalam Bahasa Sehari-hari RS</h3>
         <p>
-          <strong>Clinical Pathway (Alur Klinis Terintegrasi)</strong> adalah rencana asuhan multidisiplin—melibatkan DPJP, Perawat/Bidan (PPJA), Apoteker Klinis, Dietisien, dan Fisioterapis—yang dipetakan ke dalam lini waktu terukur (per hari rawat, per fase klinis, atau per jendela jam kegawatdaruratan) untuk kelompok diagnosis atau tindakan medis yang perjalanan klinisnya relatif dapat diprediksi.
+          <strong>Clinical Pathway (Alur Klinis Terintegrasi)</strong> adalah "peta jalan bersama" bagi seluruh Profesional Pemberi Asuhan (PPA)—Dokter DPJP, Perawat/Bidan (PPJA), Apoteker Klinis, Ahli Gizi, dan Fisioterapis—yang merinci tindakan apa yang dikerjakan <strong>hari demi hari (atau jam demi jam)</strong> untuk satu diagnosis atau prosedur yang perjalanan penyakitnya dapat diperkirakan, mulai pasien masuk hingga kriteria pulang tercapai.
         </p>
 
-        <div class="editorial-callout">
-          <strong>Batas Clinical Judgment Dokter</strong>
-          Clinical Pathway dirancang sebagai standar asuhan bagi pasien yang memenuhi kriteria inklusi tanpa penyulit berat—bukan untuk membatasi penilaian klinis dokter. Bila kondisi pasien memburuk atau muncul komorbid baru, DPJP tetap mengambil keputusan medis terbaik bagi keselamatan pasien dan mencatat deviasi tersebut sebagai <em>Varians Klinis</em>.
+        <div class="compare-grid">
+          <div class="compare-card wrong">
+            <span class="compare-badge">✕ Salah Kaprah tentang Clinical Pathway</span>
+            <h4>"CP Membatasi Kebebasan Klinis Dokter (Cookbook Medicine)"</h4>
+            <p>Mengira CP memaksa dokter memperlakukan semua pasien secara kaku meski terjadi komplikasi mendadak, atau menjadikan CP sekadar dokumen arsip tebal yang hanya keluar saat ada survei akreditasi.</p>
+          </div>
+          <div class="compare-card right">
+            <span class="compare-badge">✓ Prinsip Benar &amp; Aman Secara Klinis</span>
+            <h4>"Standar Pasien Tanpa Penyulit + Ruang Catat Varians"</h4>
+            <p>CP berlaku bagi pasien yang memenuhi kriteria inklusi. Bila muncul syok, alergi, atau komorbid berat, DPJP tetap bebas mengambil keputusan terbaik bagi keselamatan pasien dan mencatat alasannya sebagai <em>Varians Klinis</em>.</p>
+          </div>
         </div>
 
-        <h3>1.2 Hirarki Standar Pelayanan Kedokteran (Permenkes 1438/2010 &amp; Permenkes 755/2011)</h3>
-        <ul>
-          <li><strong>PNPK (Pedoman Nasional Pelayanan Kedokteran):</strong> Disusun panel pakar organisasi profesi dan ditetapkan oleh Menteri Kesehatan sebagai rujukan ilmiah tertinggi berbasis bukti (<em>evidence-based medicine</em>).</li>
-          <li><strong>PPK (Panduan Praktik Klinis):</strong> Penerjemahan PNPK sesuai sumber daya, fasilitas penunjang, dan formularium lokal rumah sakit—disusun KSM bersama Subkomite Mutu Profesi Komite Medik lalu disahkan oleh Direktur RS.</li>
-          <li><strong>Clinical Pathway (CP):</strong> Instrumen operasional pelaksanaan PPK di ruang rawat dalam bentuk matriks waktu × peran PPA yang menghubungkan standar mutu klinis dengan efisiensi lama rawat dan biaya paket.</li>
-        </ul>
-
-        <div class="chapter-foot-nav">
-          <a href="#cp-bab-2" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab II: Standar STARKES →</span></a>
-          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka LUNIX PATHWAY ↗</span></a>
-        </div>
-      </article>
-
-      <!-- BAB II -->
-      <article id="cp-bab-2" class="chapter-section">
-        <header class="chapter-header">
-          <span class="chapter-num">Bab Kedua</span>
-          <h2>Kewajiban Akreditasi STARKES Kemenkes (TKRS, PMKP 7 &amp; PKPO)</h2>
-          <p class="chapter-subtitle">Bagaimana rumah sakit memenuhi kriteria pemilihan CP prioritas dan bukti telusur surveyor sesuai KMK No. HK.01.07/MENKES/1128/2022.</p>
-        </header>
-
-        <h3>2.1 Kriteria Penetapan 5 Clinical Pathway Prioritas (Bab TKRS)</h3>
-        <p>
-          Pimpinan rumah sakit bersama Komite Medik menetapkan minimal 5 (lima) panduan praktik klinis / <em>Clinical Pathway</em> prioritas tingkat rumah sakit (atau per KSM) yang dievaluasi setiap tahun berdasarkan kombinasi empat kriteria objektif:
-        </p>
-        <ul>
-          <li><strong>High Volume:</strong> Kasus dengan jumlah kunjungan atau rawat inap tertinggi (misal <em>Sectio Caesarea</em>, <em>Appendicitis</em>, Demam Tifoid, Pneumonia).</li>
-          <li><strong>High Risk:</strong> Kasus dengan risiko mortalitas atau kecacatan tinggi bila terlambat ditangani (misal <em>Code Stroke Iskemik</em>, <em>STEMI</em>, <em>Sepsis</em>).</li>
-          <li><strong>High Cost:</strong> Kasus dengan konsumsi biaya tinggi atau kecenderungan defisit terhadap plafon klaim JKN.</li>
-          <li><strong>Problem-Prone:</strong> Kasus dengan variasi praktik antar-dokter atau variasi lama rawat (<em>LOS</em>) yang lebar.</li>
-        </ul>
-
-        <h3>2.2 Tiga Bukti Evaluasi Wajib dalam Bab PMKP 7 &amp; PKPO</h3>
-        <ol>
-          <li><strong>Tingkat Kepatuhan Elemen Wajib PPA:</strong> Persentase kepatuhan pelaksanaan asesmen, pemeriksaan penunjang pokok, antibiotik profilaksis tepat waktu, mobilisasi dini, dan edukasi mencapai target indikator mutu rumah sakit (umumnya ≥ 80%).</li>
-          <li><strong>Kesesuaian Lama Rawat (<em>LOS Compliance</em>):</strong> Bukti penurunan variasi lama rawat atau kesesuaian aktual hari rawat terhadap Target LOS standar CP.</li>
-          <li><strong>Kepatuhan Formularium Nasional (PKPO) &amp; PPRA:</strong> Rasionalitas penggunaan obat sesuai Fornas dan pengendalian resistensi antimikroba (misal profilaksis bedah dosis tunggal Cefazolin 30–60 menit sebelum insisi).</li>
-        </ol>
-
-        <div class="chapter-foot-nav">
-          <a href="#cp-bab-3" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab III: Skema 5 Tahap →</span></a>
-          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka LUNIX PATHWAY ↗</span></a>
-        </div>
-      </article>
-
-      <!-- BAB III -->
-      <article id="cp-bab-3" class="chapter-section">
-        <header class="chapter-header">
-          <span class="chapter-num">Bab Ketiga</span>
-          <h2>Skema Penyusunan 5 Tahap &amp; Fleksibilitas Matriks PPA</h2>
-          <p class="chapter-subtitle">Cara kerja LUNIX Clinical Pathway agar penyusunan matriks terasa cepat, terarah, dan hemat kuota sistem.</p>
-        </header>
-
-        <h3>3.1 Tiga Mode Sumbu Waktu yang Fleksibel</h3>
+        <h3>1.2 Perbedaan Tegas: PNPK vs PPK vs Clinical Pathway vs SPO</h3>
         <div class="table-scroll">
           <table class="editorial-table">
             <thead>
               <tr>
-                <th>Mode Sumbu Waktu</th>
+                <th>Dokumen</th>
+                <th>Penyusun &amp; Pengesah</th>
+                <th>Sifat &amp; Fokus Isi</th>
+                <th>Contoh Nyata</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PNPK</strong><br><span class="mono" style="font-size:11.5px;">Nasional</span></td>
+                <td>Panel pakar Organisasi Profesi; disahkan <strong>Menteri Kesehatan</strong>.</td>
+                <td>Rujukan ilmiah tertinggi berbasis bukti (<em>evidence-based medicine</em>) lintas RS se-Indonesia.</td>
+                <td>PNPK Tata Laksana Stroke Iskemik Kemenkes RI.</td>
+              </tr>
+              <tr>
+                <td><strong>PPK</strong><br><span class="mono" style="font-size:11.5px;">Rumah Sakit</span></td>
+                <td>KSM + Subkomite Mutu Profesi Komite Medik; disahkan <strong>Direktur RS</strong>.</td>
+                <td>Adaptasi PNPK sesuai alat, SDM, &amp; formularium lokal RSUD (naratif: anamnesis, diagnosis, terapi).</td>
+                <td>PPK Appendicitis Akut KSM Bedah RSUD.</td>
+              </tr>
+              <tr>
+                <td><strong>Clinical Pathway</strong><br><span class="mono" style="font-size:11.5px;">Operasional PPA</span></td>
+                <td>Tim multi-profesi KSM, Keperawatan, Farmasi, Gizi, &amp; Casemix; disahkan <strong>Direktur RS</strong>.</td>
+                <td><strong>Matriks Waktu × Peran PPA</strong> untuk kasus terpilih yang menyatukan mutu asuhan, Target LOS, dan kendali biaya.</td>
+                <td>Matriks CP Sectio Caesarea Hari 1–3 (Target LOS 3 Hari).</td>
+              </tr>
+              <tr>
+                <td><strong>SPO</strong><br><span class="mono" style="font-size:11.5px;">Langkah Teknis</span></td>
+                <td>Instalasi/Unit terkait; disahkan <strong>Direktur RS</strong>.</td>
+                <td>Langkah teknis prosedural satu tindakan spesifik (tidak memetakan keseluruhan episode rawat).</td>
+                <td>SPO Pemasangan Kateter Urin / SPO Pemberian Injeksi Cefazolin.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-foot-nav">
+          <a href="#cp-bab-2" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab II: STARKES &amp; 5 Prioritas →</span></a>
+          <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm"><span>Coba Lab Skoring 5 CP Prioritas →</span></a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB II ==================== -->
+      <article id="cp-bab-2" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Kedua</span>
+          <h2>Standar Akreditasi STARKES (TKRS &amp; PMKP 7) dan Cara Memilih 5 CP Prioritas</h2>
+          <p class="chapter-subtitle">Bagaimana RSUD menetapkan prioritas secara objektif dan menyiapkan bukti telusur surveyor sesuai KMK No. HK.01.07/MENKES/1128/2022.</p>
+        </header>
+
+        <div class="lab-badge-row" style="margin-bottom:16px;">
+          <span class="law-tag">STARKES KMK 1128/2022 (TKRS &amp; PMKP 7)</span>
+          <span class="law-tag">STARKES PKPO (Fornas &amp; PPRA)</span>
+        </div>
+
+        <h3>2.1 Matriks Skoring Pemilihan Minimal 5 Clinical Pathway Prioritas (Bab TKRS)</h3>
+        <p>
+          RSUD tidak perlu membuat Clinical Pathway untuk ratusan penyakit sekaligus. Standar Akreditasi STARKES mengamanatkan pimpinan RS bersama Komite Medik menetapkan <strong>minimal 5 (lima) CP prioritas</strong> per tahun menggunakan 4 kriteria objektif (skala 1–5): <strong>High Volume</strong>, <strong>High Risk</strong>, <strong>High Cost</strong>, dan <strong>Problem-Prone</strong>. Contoh cara skoringnya:
+        </p>
+
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Kandidat Diagnosis / Prosedur (KSM)</th>
+                <th class="num">Volume (30%)</th>
+                <th class="num">Risiko (25%)</th>
+                <th class="num">Biaya (25%)</th>
+                <th class="num">Variasi (20%)</th>
+                <th class="num">Skor Akhir</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Sectio Caesarea Elektif</strong> (KSM Obgyn)</td><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num"><strong>4,30</strong></td><td>Prioritas #1</td></tr>
+              <tr><td><strong>2. Code Stroke Iskemik Akut</strong> (KSM Saraf)</td><td class="num">3</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num"><strong>4,20</strong></td><td>Prioritas #2</td></tr>
+              <tr><td><strong>3. Appendicitis Akut Tanpa Perforasi</strong> (KSM Bedah)</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num"><strong>4,00</strong></td><td>Prioritas #3</td></tr>
+              <tr><td><strong>4. Pneumonia Komunitas Dewasa</strong> (KSM Penyakit Dalam)</td><td class="num">5</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num"><strong>3,80</strong></td><td>Prioritas #4</td></tr>
+              <tr><td><strong>5. Demam Tifoid Anak Tanpa Penyulit</strong> (KSM Anak)</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num"><strong>3,50</strong></td><td>Prioritas #5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 Tiga Bukti Evaluasi Wajib PMKP 7 &amp; Kerangka 7A Implementasi CP</h3>
+        <ol>
+          <li><strong>Capaian Kepatuhan Elemen Wajib PPA (Target baku RS ≥ 80%):</strong> Membuktikan bahwa asesmen, penunjang utama, antibiotik profilaksis, mobilisasi dini, dan edukasi benar-benar dijalankan di bangsal.</li>
+          <li><strong>Kesesuaian Lama Rawat / LOS Compliance (Target ≥ 85%):</strong> Menunjukkan variasi lama rawat mengecil dan rata-rata LOS mendekati Target LOS standar CP.</li>
+          <li><strong>Kepatuhan Formularium Nasional / PKPO (Target ≥ 85%) &amp; PPRA:</strong> Rasionalitas terapi obat JKN serta ketepatan dosis tunggal antibiotik profilaksis bedah (30–60 menit sebelum insisi).</li>
+        </ol>
+
+        <div class="editorial-callout">
+          <strong>Kerangka 7A Implementasi Clinical Pathway di Rumah Sakit</strong>
+          Agar CP tidak berhenti di laci, ikuti siklus 7A: <strong>(1) Area</strong> pilih 5 kasus prioritas, <strong>(2) Anggota Tim</strong> bentuk lintas profesi PPA + Casemix, <strong>(3) Acuan</strong> selaraskan PNPK/PPK &amp; Fornas, <strong>(4) Alur Matriks</strong> rancang kolom waktu × domain, <strong>(5) Aplikasi</strong> uji coba di bangsal &amp; cetak lembar RM, <strong>(6) Audit</strong> ukur kepatuhan &amp; varians tiap bulan/triwulan, serta <strong>(7) Action/Perbaikan (PDCA)</strong> perbarui CP atau perbaiki hambatan sistem RS.
+        </div>
+
+        <div class="chapter-foot-nav">
+          <a href="#cp-bab-3" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab III: Contoh Matriks Hari 1–3 →</span></a>
+          <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm"><span>Hitung Skor Prioritas RS Anda →</span></a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB III ==================== -->
+      <article id="cp-bab-3" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Ketiga</span>
+          <h2>Tiga Mode Sumbu Waktu &amp; Contoh Utuh Matriks Multi-Profesi PPA</h2>
+          <p class="chapter-subtitle">Melihat bentuk nyata matriks Clinical Pathway sebelum Anda menyusunnya di Studio LUNIX PATHWAY.</p>
+        </header>
+
+        <h3>3.1 Memilih Mode Sumbu Waktu yang Tepat</h3>
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Mode Waktu</th>
                 <th>Struktur Kolom</th>
-                <th>Contoh Kasus Ideal di Rumah Sakit</th>
+                <th>Kapan Dipakai di RSUD?</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong><code>DAY</code> (Hari Rawat)</strong></td>
                 <td>Hari ke-1, Hari ke-2, ..., Hari ke-<em>N</em></td>
-                <td>Sectio Caesarea Elektif (3 hari), Appendectomy (3 hari), Demam Tifoid (4 hari), Pneumonia (4 hari).</td>
+                <td>Rawat inap terencana/medis umum: <em>Sectio Caesarea</em> (3 hari), <em>Appendectomy</em> (3 hari), Pneumonia (4 hari), Tifoid (4 hari).</td>
               </tr>
               <tr>
                 <td><strong><code>PHASE</code> (Fase Klinis)</strong></td>
                 <td>Admisi → Pra-Op → Intra-Op → RR/ICU → Bangsal → Pulang</td>
-                <td>Bedah Ortopedi / Onkologi, prosedur endoskopi/kateterisasi, atau layanan rawat sehari (<em>One-Day Care</em>).</td>
+                <td>Operasi kompleks (Ortopedi/Onkologi) atau prosedur rawat sehari (<em>One-Day Care / Katarak / Endoskopi</em>).</td>
               </tr>
               <tr>
                 <td><strong><code>HOUR</code> (Jendela Jam)</strong></td>
                 <td>0–25 Menit → 25–60 Menit → Jam 2–6 → Jam 6–24</td>
-                <td>Protokol <em>Code Stroke</em> (Door-to-CT &amp; Door-to-Needle), <em>STEMI</em>, dan <em>Sepsis 1-Hour Bundle</em>.</td>
+                <td>Kegawatdaruratan <em>Golden-Hour</em>: <em>Code Stroke</em> (Door-to-CT ≤25 mnt &amp; Door-to-Needle ≤60 mnt), <em>STEMI</em>, dan <em>Sepsis 1-Hour Bundle</em>.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>3.2 Sembilan Domain Asuhan Multi-Profesi (Dapat Ditambah Admin)</h3>
+        <h3>3.2 Contoh Nyata Cuplikan Matriks CP: Sectio Caesarea Elektif (Mode Hari Rawat — 3 Hari)</h3>
         <p>
-          Baris matriks secara baku memuat sembilan domain STARKES: (1) Asesmen Awal &amp; Lanjutan, (2) Laboratorium, (3) Radiologi &amp; Elektromedis, (4) Konsultasi, Tindakan &amp; Keperawatan, (5) Terapi Medikamentosa &amp; BMHP, (6) Asuhan Gizi &amp; Dietetik, (7) Mobilisasi &amp; Rehabilitasi, (8) Edukasi &amp; <em>Discharge Planning</em>, serta (9) Target Luaran Klinis (<em>Outcome</em>) &amp; Kriteria Pulang. Admin dapat menambahkan domain kustom (misalnya <em>Visite Apoteker Klinis</em>) sesuai struktur RS.
+          Perhatikan bagaimana setiap domain PPA memisahkan item <strong>Wajib (100%)</strong> dan item <strong>Kondisional (hanya bila ada indikasi klinis + estimasi probabilitas %)</strong>:
         </p>
 
-        <div class="editorial-callout">
-          <strong>Pembedaan Wajib (Mandatory) vs Kondisional (Conditional)</strong>
-          Hindari memaksa seluruh pemeriksaan menjadi wajib. Tandai asuhan rutin sebagai <strong>WAJIB (100%)</strong> dan pemeriksaan/obat selektif sebagai <strong>KONDISIONAL</strong> lengkap dengan pemicu klinis serta estimasi probabilitas pemakaian (misal Cek Hb ulang pasca-SC 25% bila perdarahan &gt; 500 mL).
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th style="min-width:165px;">Domain PPA</th>
+                <th>Hari ke-1 (Pra &amp; Intra-Op)</th>
+                <th>Hari ke-2 (Pasca-Op I)</th>
+                <th>Hari ke-3 (Evaluasi Pulang)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Asesmen Medis &amp; Keperawatan</strong><br><span class="mono" style="font-size:11px; color:var(--ink-3);">DPJP &amp; PPJA</span></td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Asesmen awal kebidanan, evaluasi pra-anestesi, &amp; penandaan lokasi operasi.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Visite DPJP, cek TTV, TFU, kontraksi uterus, lochia, &amp; skor nyeri VAS.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Evaluasi luka kering tanpa tanda infeksi &amp; verifikasi kriteria pulang.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Laboratorium</strong><br><span class="mono" style="font-size:11px; color:var(--ink-3);">Analis / Sp.PK</span></td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Darah Lengkap, Golongan Darah, &amp; HBsAg/HIV (100%).</td>
+                <td><span class="cp-badge-cond">☐* KONDISIONAL 25%</span>Cek Hb ulang <em>bila perdarahan intra-op &gt; 500 mL</em>.</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>3. Tindakan &amp; Keperawatan</strong><br><span class="mono" style="font-size:11px; color:var(--ink-3);">IBS / PPJA</span></td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Tindakan Sectio Caesarea + Anestesi Spinal + pasang kateter urin.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Lepas kateter urin &lt;24 jam &amp; perawatan luka steril.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Ganti balutan tahan air siap pulang (<em>waterproof dressing</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Medikamentosa (Fornas &amp; PPRA)</strong><br><span class="mono" style="font-size:11px; color:var(--ink-3);">DPJP &amp; Apoteker</span></td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Cefazolin 2 g IV dosis tunggal (30–60 mnt pra-insisi), RL/Oksitosin, Ketorolac IV.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Alih terapi oral: Parasetamol 500 mg + Tablet Tambah Darah (Fornas).</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Rekonsiliasi obat pulang oleh Apoteker Klinis (100% Fornas).</td>
+              </tr>
+              <tr>
+                <td><strong>5. Gizi, Mobilisasi &amp; Edukasi</strong><br><span class="mono" style="font-size:11px; color:var(--ink-3);">Dietisien &amp; PPJA</span></td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Puasa 6 jam pra-op, IMD pasca-lahir, &amp; edukasi <em>informed consent</em>.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Diet TKTP lunak → biasa, mobilisasi duduk/jalan dini, &amp; teknik menyusui.</td>
+                <td><span class="cp-badge-mand">☑ WAJIB</span>Edukasi tanda bahaya nifas, perawatan luka di rumah, &amp; jadwal kontrol poli.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="chapter-foot-nav">
           <a href="#cp-bab-4" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab IV: Biaya Paket &amp; JKN →</span></a>
-          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Susun Matriks di Aplikasi ↗</span></a>
+          <a href="simulasi.html#lab-cp-studio" class="btn btn-outline-teal btn-sm"><span>Coba Mini-Studio Matriks CP →</span></a>
         </div>
       </article>
 
-      <!-- BAB IV -->
+      <!-- ==================== BAB IV ==================== -->
       <article id="cp-bab-4" class="chapter-section">
         <header class="chapter-header">
           <span class="chapter-num">Bab Keempat</span>
-          <h2>Integrasi Unit Cost, Kepatuhan Fornas &amp; Evaluasi Klaim JKN</h2>
-          <p class="chapter-subtitle">Menjembatani bahasa klinis di ruang rawat dengan bahasa biaya satuan di meja manajemen keuangan dan Casemix.</p>
+          <h2>Integrasi Unit Cost, Kepatuhan Fornas &amp; Evaluasi Klaim JKN (KRIS / iDRG)</h2>
+          <p class="chapter-subtitle">Bagaimana Clinical Pathway menerjemahkan keputusan klinis menjadi angka biaya satuan yang bisa dipantau bersama Casemix.</p>
         </header>
 
-        <h3>4.1 Rumus Biaya Harapan Paket (Expected vs Worst-Case Cost)</h3>
+        <div class="lab-badge-row" style="margin-bottom:16px;">
+          <span class="law-tag">KMK 346/2025</span>
+          <span class="law-tag">Permenkes 3/2023 &amp; Perpres 59/2024</span>
+          <span class="law-tag">Fornas KMK 2197/2023</span>
+        </div>
+
+        <h3>4.1 Rumus Biaya Harapan Paket (<em>Expected</em> vs <em>Worst-Case Cost</em>)</h3>
         <div class="formula-card">
-          <div class="formula-label">Kalkulasi Biaya Satuan Episode Clinical Pathway (Selaras KMK 346/2025)</div>
+          <div class="formula-label">Kalkulasi Biaya Episode Clinical Pathway di LUNIX PATHWAY</div>
           <div class="formula-math">Expected Unit Cost = Σ ( Qty_i × Unit_Cost_i × Probabilitas_i )<br>Worst-Case Cost    = Σ ( Qty_i × Unit_Cost_i )<br>Margin Klaim JKN   = Tarif_Klaim_INACBG (atau iDRG) − Expected Unit Cost</div>
           <div class="formula-legend">
-            Item berstatus <code>MANDATORY</code> otomatis menggunakan <code>Probabilitas = 100% (1,0)</code>, sedangkan item <code>CONDITIONAL</code> dikalikan estimasi persentase kasus yang membutuhkannya. Rasio <code>Expected Unit Cost ÷ Plafon Klaim &gt; 100%</code> langsung memicu peringatan defisit.
+            Item <code>MANDATORY</code> otomatis memakai <code>Probabilitas = 1,00 (100%)</code>, sedangkan item <code>CONDITIONAL</code> dikalikan persentase perkiraan kasus (mis. <code>0,25</code> untuk Cek Hb ulang).
           </div>
         </div>
 
-        <h3>4.2 Jembatan Langsung ke LUNIX Cost &amp; Katalog Mandiri</h3>
-        <p>
-          Setiap item tindakan, kamar, pemeriksaan penunjang, maupun obat di dalam <strong>LUNIX Clinical Pathway</strong> dapat dikelola secara mandiri (manual / impor CSV) maupun ditarik langsung dari basis data <strong>LUNIX Cost</strong> cukup dengan memasukkan <em>Spreadsheet ID</em>. Dengan demikian, ketika Tim Keuangan RS memutakhirkan perhitungan <em>Unit Cost</em> tahunan, seluruh dokumen Clinical Pathway dapat menyegarkan angka biaya paketnya dalam satu klik.
-        </p>
+        <h3>4.2 Contoh Rincian Hitung Paket: Sectio Caesarea Elektif (RSUD Kelas B — KRIS)</h3>
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Komponen Paket CP</th>
+                <th>Status</th>
+                <th class="num">Qty × Unit Cost</th>
+                <th class="num">Prob.</th>
+                <th class="num">Expected Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Akomodasi Rawat Inap KRIS (3 Hari)</td><td><span class="cp-badge-mand">WAJIB</span></td><td class="num">3 × Rp 475.000</td><td class="num">100%</td><td class="num">Rp 1.425.000</td></tr>
+              <tr><td>Tindakan SC + Anestesi Spinal (IBS)</td><td><span class="cp-badge-mand">WAJIB</span></td><td class="num">1 × Rp 2.650.000</td><td class="num">100%</td><td class="num">Rp 2.650.000</td></tr>
+              <tr><td>Lab Pra-Op (Darah Lengkap, Gol. Darah, Skrining)</td><td><span class="cp-badge-mand">WAJIB</span></td><td class="num">1 × Rp 215.000</td><td class="num">100%</td><td class="num">Rp 215.000</td></tr>
+              <tr><td>Paket Obat Fornas (Cefazolin, Oksitosin, Analgesik) &amp; BMHP</td><td><span class="cp-badge-mand">WAJIB</span></td><td class="num">1 × Rp 561.000</td><td class="num">100%</td><td class="num">Rp 561.000</td></tr>
+              <tr><td>Cek Hb Ulang Pasca-Op (bila perdarahan &gt;500 mL)</td><td><span class="cp-badge-cond">KONDISIONAL</span></td><td class="num">1 × Rp 48.000</td><td class="num">25%</td><td class="num">Rp 12.000</td></tr>
+              <tr>
+                <td colspan="4"><strong>Total Expected Unit Cost Paket (vs Worst-Case: Rp 4.899.000)</strong></td>
+                <td class="num"><strong>Rp 4.863.000</strong></td>
+              </tr>
+              <tr>
+                <td colspan="4"><strong>Plafon Klaim INA-CBG O-6-10-I (RSUD Kelas B — KRIS)</strong></td>
+                <td class="num"><strong>Rp 5.450.000</strong></td>
+              </tr>
+              <tr>
+                <td colspan="4"><strong>Margin Surplus Episode (Rasio Biaya 89,2% • Kepatuhan Fornas 100%)</strong></td>
+                <td class="num" style="color:var(--accent-deep);"><strong>+ Rp 587.000 ✓</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="editorial-callout warn">
+          <strong>Pelajaran Penting: Efek 1 Hari Keterlambatan Pulang (LOS Delay)</strong>
+          Pada kasus <em>Appendicitis Akut</em> (Expected Cost Rp 4.679.500 vs Plafon INA-CBG Rp 4.970.000), margin awal hanya <strong>+Rp 290.500</strong>. Begitu jadwal Kamar Operasi mundur dan pasien tertahan <strong>+1 hari rawat</strong> (tambahan biaya kamar Rp 475.000), episode langsung berbalik menjadi <strong>DEFISIT −Rp 184.500</strong>! Inilah sebabnya pengendalian LOS dalam Clinical Pathway menjadi kunci ketahanan kas RSUD BLUD.
+        </div>
 
         <div class="chapter-foot-nav">
           <a href="#cp-bab-5" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab V: Audit Varians &amp; UU PDP →</span></a>
-          <a href="materi.html" class="btn btn-outline-teal btn-sm"><span>Baca Monograf Unit Cost →</span></a>
+          <a href="simulasi.html#lab-cp-studio" class="btn btn-outline-teal btn-sm"><span>Simulasikan Obat Non-Fornas &amp; LOS →</span></a>
         </div>
       </article>
 
-      <!-- BAB V -->
+      <!-- ==================== BAB V ==================== -->
       <article id="cp-bab-5" class="chapter-section">
         <header class="chapter-header">
           <span class="chapter-num">Bab Kelima</span>
-          <h2>Metodologi Audit Varians &amp; Perlindungan Privasi Rekam Medis</h2>
-          <p class="chapter-subtitle">Mengubah catatan penyimpangan klinis dan sistem menjadi bahan perbaikan mutu nyata tanpa mengekspos identitas pasien.</p>
+          <h2>Metodologi Audit Varians EPA, Contoh Perhitungan PMKP 7 &amp; Privasi UU PDP</h2>
+          <p class="chapter-subtitle">Mengubah catatan penyimpangan menjadi perbaikan mutu yang nyata tanpa mengekspos identitas pasien.</p>
         </header>
 
-        <h3>5.1 Empat Kelompok Taksonomi Varians (EPA &amp; STARKES PMKP)</h3>
-        <ul>
-          <li><strong>Varians Pasien (<code>PATIENT</code>):</strong> Perubahan kondisi klinis mendadak, komplikasi infeksi/perdarahan, atau komorbiditas tak terduga yang menuntut modifikasi terapi.</li>
-          <li><strong>Varians Klinisi / PPA (<code>CLINICIAN</code>):</strong> Peresepan obat non-Fornas/di luar CP tanpa indikasi tertulis, permintaan penunjang berulang, atau terlewatnya elemen wajib CP (<em>omission</em>).</li>
-          <li><strong>Varians Sistem RS (<code>SYSTEM</code>):</strong> Antrean jadwal Kamar Operasi IBS penuh, keterlambatan hasil CT-Scan/Laboratorium, atau kekosongan stok obat Fornas di Farmasi.</li>
-          <li><strong>Varians Komunitas / Keluarga (<code>COMMUNITY</code>):</strong> Penundaan persetujuan tindakan (<em>informed consent</em>) atau kendala penjemputan keluarga meski kriteria pulang medis sudah tercapai.</li>
-        </ul>
+        <div class="lab-badge-row" style="margin-bottom:16px;">
+          <span class="law-tag">STARKES PMKP 7</span>
+          <span class="law-tag">UU PDP No. 27/2022</span>
+          <span class="law-tag">Permenkes 24/2022 (RME)</span>
+          <span class="law-tag slate">EPA Variance Taxonomy</span>
+        </div>
+
+        <h3>5.1 Empat Kelompok Taksonomi Varians &amp; Tindak Lanjut PDCA</h3>
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Kelompok Varians</th>
+                <th>Contoh Kejadian Nyata di RSUD</th>
+                <th>Tindak Lanjut Perbaikan (PDCA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Pasien (<code>PATIENT</code>)</strong></td>
+                <td>Demam mendadak, komplikasi perdarahan, atau hipertensi tak terkontrol pasca-operasi.</td>
+                <td>Dievaluasi klinis oleh KSM; tidak dianggap ketidakpatuhan bila terdokumentasi sah di rekam medis.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Klinisi / PPA (<code>CLINICIAN</code>)</strong></td>
+                <td>Antibiotik profilaksis diberikan &gt;1 jam atau meresepkan obat paten non-Fornas tanpa indikasi medis.</td>
+                <td>Umpan balik sejawat (<em>peer review</em>) oleh Subkomite Mutu Profesi Komite Medik &amp; edukasi PPRA.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sistem RS (<code>SYSTEM</code>)</strong></td>
+                <td>Jadwal IBS padat sehingga operasi tertunda 1 hari, hasil Lab lambat, atau stok obat Fornas kosong.</td>
+                <td>Perbaikan alur penjadwalan IBS, SLA hasil Lab, &amp; buffer stok Farmasi oleh Manajemen RSUD.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Komunitas (<code>COMMUNITY</code>)</strong></td>
+                <td>Keluarga menunda penjemputan pasien pulang atau menunda penandatanganan persetujuan tindakan.</td>
+                <td>Perkuat edukasi <em>discharge planning</em> sejak Hari ke-1 oleh Perawat PPJA &amp; Case Manager.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 Contoh Hitung Kepatuhan 1 Episode Pasien &amp; Pseudonimisasi RM (UU PDP)</h3>
+        <div class="formula-card">
+          <div class="formula-label">Rumus Indikator Kepatuhan Clinical Pathway (PMKP 7 STARKES)</div>
+          <div class="formula-math">Kepatuhan Episode (%) = ( Jumlah Elemen Wajib Dikerjakan ÷ Total Elemen Wajib CP ) × 100%<br>Status Patuh Standar  = PATUH apabila Kepatuhan Episode ≥ Target RS (baku: 80%)</div>
+          <div class="formula-legend">
+            <strong>Contoh:</strong> Dari 6 elemen wajib pada CP Appendectomy, 5 elemen terlaksana namun mobilisasi dini H2 terlewat → <code>5 ÷ 6 = 83,3%</code> (<strong>PATUH</strong> ≥ 80%). Jika hanya 4 elemen terlaksana → <code>4 ÷ 6 = 66,7%</code> (<strong>TIDAK PATUH</strong>, wajib catat kode varians &amp; tindak lanjut).
+          </div>
+        </div>
 
         <div class="editorial-callout warn">
           <strong>Perlindungan Data Pribadi Pasien (UU No. 27/2022 &amp; Permenkes No. 24/2022)</strong>
-          Pada modul audit kepatuhan LUNIX Clinical Pathway, Nomor Rekam Medis yang diinput petugas tidak pernah disimpan dalam bentuk angka mentah di Google Sheets. Server secara otomatis menyamarkannya satu arah menggunakan <em>HMAC-SHA256 + Server Salt</em> menjadi kode konsisten (contoh: <code>RM#8F3A21C9E0</code>) sehingga privasi pasien terlindungi namun duplikasi entri tetap dapat dicegah.
+          Saat petugas PMKP atau Casemix mengetik Nomor Rekam Medis (mis. <code>00-48-21-90</code>) pada modul audit LUNIX PATHWAY, nomor asli tersebut <strong>tidak pernah disimpan mentah</strong> di Google Sheets. Server secara otomatis mengubahnya satu arah dengan <em>HMAC-SHA256 + Server Salt</em> menjadi kode samaran konsisten (contoh: <code>RM#8F3A21C9E0</code>) sehingga privasi pasien terlindungi namun entri ganda tetap terdeteksi.
         </div>
 
         <div class="chapter-foot-nav">
           <a href="#cp-bab-6" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab VI: 9 Dasar Hukum →</span></a>
-          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka Modul Audit PMKP ↗</span></a>
+          <a href="simulasi.html#lab-cp-audit" class="btn btn-outline-teal btn-sm"><span>Uji Lab Audit PMKP &amp; Hash RM →</span></a>
         </div>
       </article>
 
-      <!-- BAB VI -->
+      <!-- ==================== BAB VI ==================== -->
       <article id="cp-bab-6" class="chapter-section">
         <header class="chapter-header">
           <span class="chapter-num">Bab Keenam</span>
-          <h2>Registri 9 Dasar Hukum Nasional &amp; Literatur Ilmiah</h2>
-          <p class="chapter-subtitle">Daftar rujukan hukum dan akademis yang menopang seluruh fitur dan indikator pada LUNIX Clinical Pathway.</p>
+          <h2>Registri 9 Dasar Hukum Nasional &amp; Peta Kepatuhan Fitur</h2>
+          <p class="chapter-subtitle">Landasan hukum aktif yang menjaga seluruh desain, indikator mutu, dan lembar cetak LUNIX PATHWAY siap telusur akreditasi.</p>
         </header>
 
         <div class="ref-list">
           <div class="ref-item">
-            <span class="ref-code">UU RI No. 17 Tahun 2023</span>
+            <span class="ref-code">1. UU RI No. 17 Tahun 2023</span>
             <h4 class="ref-title">Undang-Undang tentang Kesehatan</h4>
-            <p class="ref-desc">Tata kelola penyelenggaraan rumah sakit, kewajiban penerapan standar pelayanan kedokteran, kendali mutu &amp; kendali biaya, serta kerahasiaan informasi klinis pasien.</p>
+            <p class="ref-desc">Tata kelola rumah sakit, kewajiban penerapan standar pelayanan kedokteran, kendali mutu &amp; kendali biaya, serta kerahasiaan informasi klinis pasien.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">KMK No. HK.01.07/MENKES/1128/2022</span>
+            <span class="ref-code">2. KMK No. HK.01.07/MENKES/1128/2022</span>
             <h4 class="ref-title">Standar Akreditasi Rumah Sakit (STARKES Kemenkes)</h4>
-            <p class="ref-desc">Bab TKRS (penetapan minimal 5 Clinical Pathway prioritas RS/KSM), Bab PMKP 7 (evaluasi kepatuhan PPA, audit varians klinis/LOS, &amp; bukti perbaikan efisiensi), serta Bab PAP, AKP, PKPO &amp; MRMIK.</p>
+            <p class="ref-desc"><strong>Bab TKRS</strong> (penetapan minimal 5 CP prioritas), <strong>Bab PMKP 7</strong> (evaluasi kepatuhan PPA, audit varians klinis/LOS &amp; bukti perbaikan efisiensi), serta <strong>Bab PAP, AKP, PKPO &amp; MRMIK</strong>.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">Permenkes No. 1438/MENKES/PER/IX/2010</span>
+            <span class="ref-code">3. Permenkes No. 1438/MENKES/PER/IX/2010</span>
             <h4 class="ref-title">Standar Pelayanan Kedokteran (PNPK, PPK &amp; Clinical Pathway)</h4>
-            <p class="ref-desc">Hirarki penerjemahan Pedoman Nasional Pelayanan Kedokteran (PNPK) menjadi Panduan Praktik Klinis (PPK) dan instrumen operasional Clinical Pathway di rumah sakit.</p>
+            <p class="ref-desc">Pasal 3–14 mengatur hirarki penerjemahan PNPK nasional menjadi PPK dan instrumen operasional Clinical Pathway di tingkat rumah sakit.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">Permenkes No. 755/MENKES/PER/IV/2011</span>
+            <span class="ref-code">4. Permenkes No. 755/MENKES/PER/IV/2011</span>
             <h4 class="ref-title">Penyelenggaraan Komite Medik di Rumah Sakit</h4>
-            <p class="ref-desc">Peran KSM dan Subkomite Mutu Profesi Komite Medik dalam menyusun, menelaah sejawat, merekomendasikan pengesahan Direktur RS, dan melakukan audit klinis berkala.</p>
+            <p class="ref-desc">Wewenang KSM dan Subkomite Mutu Profesi Komite Medik dalam menyusun, menelaah sejawat (<em>peer review</em>), merekomendasikan pengesahan Direktur RS, dan mengaudit mutu klinis.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">Permenkes No. 24 Tahun 2022 &amp; UU No. 27 Tahun 2022</span>
-            <h4 class="ref-title">Rekam Medis Elektronik &amp; Pelindungan Data Pribadi (UU PDP)</h4>
-            <p class="ref-desc">Landasan kerahasiaan data kesehatan dan kewajiban pseudonimisasi identitas/Nomor Rekam Medis pada proses pengolahan rekapitulasi audit mutu.</p>
+            <span class="ref-code">5. Permenkes No. 24 Tahun 2022 &amp; UU No. 27 Tahun 2022</span>
+            <h4 class="ref-title">Rekam Medis Elektronik (RME) &amp; Pelindungan Data Pribadi (UU PDP)</h4>
+            <p class="ref-desc">Kewajiban kerahasiaan data kesehatan serta pseudonimisasi Nomor RM pasien saat pengolahan data rekapitulasi audit mutu dan pelaporan.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">Permenkes No. 3 Tahun 2023 &amp; Perpres No. 59 Tahun 2024</span>
+            <span class="ref-code">6. Permenkes No. 3 Tahun 2023 &amp; Perpres No. 59 Tahun 2024</span>
             <h4 class="ref-title">Standar Tarif Program JKN (INA-CBG), KRIS &amp; Transisi iDRG</h4>
-            <p class="ref-desc">Tolok ukur plafon klaim paket prospektif JKN, penyesuaian standar ruang rawat KRIS, serta kesiapan pengelompokan biaya iDRG.</p>
+            <p class="ref-desc">Tolok ukur plafon klaim paket prospektif JKN, standar fasilitas ruang rawat KRIS, serta kesiapan pengelompokan klinis iDRG.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">KMK No. HK.01.07/MENKES/346/2025 &amp; Permenkes No. 85 Tahun 2015</span>
-            <h4 class="ref-title">Pedoman Penghitungan Biaya Satuan (Unit Cost) RS &amp; Pola Tarif Nasional RS</h4>
-            <p class="ref-desc">Dasar metodologi perhitungan Unit Cost per tindakan/obat/kamar yang disinkronkan dari LUNIX Cost ke dalam evaluasi biaya paket Clinical Pathway.</p>
+            <span class="ref-code">7. KMK No. HK.01.07/MENKES/346/2025 &amp; Permenkes No. 85 Tahun 2015</span>
+            <h4 class="ref-title">Pedoman Penghitungan Unit Cost RS &amp; Pola Tarif Nasional RS</h4>
+            <p class="ref-desc">Dasar penentuan biaya satuan setiap komponen tindakan, kamar, lab, radiologi, dan obat yang ditarik dari LUNIX Cost ke paket Clinical Pathway.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">KMK No. HK.01.07/MENKES/2197/2023 (+ Adendum Aktif)</span>
+            <span class="ref-code">8. KMK No. HK.01.07/MENKES/2197/2023 (+ Adendum Aktif)</span>
             <h4 class="ref-title">Formularium Nasional (Fornas)</h4>
-            <p class="ref-desc">Acuan indikator kepatuhan peresepan obat Fornas pada matriks medikamentosa Clinical Pathway untuk layanan JKN.</p>
+            <p class="ref-desc">Acuan indikator kepatuhan peresepan obat Fornas pada matriks medikamentosa Clinical Pathway untuk layanan peserta JKN.</p>
           </div>
           <div class="ref-item">
-            <span class="ref-code">EPA (Vanhaecht et al.) &amp; Cochrane EPOC (Rotter et al.)</span>
+            <span class="ref-code">9. EPA (Vanhaecht et al.) &amp; Cochrane EPOC (Rotter et al.)</span>
             <h4 class="ref-title">Metodologi Internasional Integrated Care Pathways &amp; Variance Tracking</h4>
-            <p class="ref-desc">Kerangka matriks waktu-tugas multi-profesi (<em>Time-Task Matrix</em>), pengukuran dampak CP terhadap LOS dan biaya rumah sakit, serta taksonomi empat kelompok varians.</p>
+            <p class="ref-desc">Kerangka matriks waktu-tugas multi-profesi (<em>Time-Task Matrix</em>), bukti dampak CP terhadap penurunan LOS &amp; biaya RS, serta 4 taksonomi varians.</p>
           </div>
         </div>
 
         <div class="chapter-foot-nav">
-          <button type="button" data-print-page class="btn btn-secondary btn-sm"><span>Cetak Panduan CP (PDF)</span></button>
+          <a href="#cp-bab-7" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab VII: Panduan 5 Tahap Aplikasi →</span></a>
+          <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm"><span>Buka 3 Lab Simulasi CP →</span></a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB VII (BARU) ==================== -->
+      <article id="cp-bab-7" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Ketujuh • Panduan Pra-Aplikasi</span>
+          <h2>Panduan 5 Tahap Studio LUNIX PATHWAY, 5 Role RBAC &amp; Jembatan LUNIX COST</h2>
+          <p class="chapter-subtitle">Memahami alur kerja hemat kuota (Preload 0ms &amp; Batched Save), siklus data demo ke data riil, serta sinkronisasi Unit Cost.</p>
+        </header>
+
+        <h3>7.1 Lima Tahap Kerja di Studio Matriks LUNIX PATHWAY</h3>
+        <div class="workflow-step-list">
+          <div class="workflow-step">
+            <div class="ws-num">01</div>
+            <div class="ws-body">
+              <h4>Identitas Klinis, Inklusi/Eksklusi &amp; Kode ICD/INA-CBG</h4>
+              <p>Tentukan judul CP, KSM pengampu, rujukan PNPK/PPK, kode ICD-10 &amp; ICD-9-CM, kode INA-CBG / plafon KRIS, Target LOS, serta batas jelas kriteria inklusi dan eksklusi pasien.</p>
+              <div class="ws-io-grid">
+                <div class="ws-io-pill"><strong>Yang Anda Isi</strong>Judul CP, ICD-10/9, kriteria inklusi/eksklusi, &amp; plafon klaim JKN.</div>
+                <div class="ws-io-pill"><strong>Yang Dicek Sistem</strong>Status <code>DRAFT</code> + otomatis mengaitkan acuan tarif klaim KRIS/iDRG.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="ws-num">02</div>
+            <div class="ws-body">
+              <h4>Pilih Mode Sumbu Waktu (Hari / Fase / Jam)</h4>
+              <p>Pilih <code>DAY</code> (Hari ke-1..N), <code>PHASE</code> (Admisi → Pra-Op → Intra-Op → Bangsal → Pulang), atau <code>HOUR</code> (jendela menit/jam Golden-Hour) dan beri sub-label tiap kolom.</p>
+              <div class="ws-io-grid">
+                <div class="ws-io-pill"><strong>Fleksibilitas</strong>Bisa tambah, hapus, atau salin isi antar-kolom hari secara instan.</div>
+                <div class="ws-io-pill"><strong>Preload 0ms</strong>Seluruh master KSM, 9 domain &amp; katalog sudah dimuat di memori awal.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="ws-num">03</div>
+            <div class="ws-body">
+              <h4>Isi Matriks 9 Domain PPA dengan Batched Delta-Save</h4>
+              <p>Klik sel domain × hari untuk menambah item dari katalog (pencarian 0ms), pilih <strong>WAJIB (100%)</strong> atau <strong>KONDISIONAL (+ pemicu klinis &amp; probabilitas %)</strong>. Semua klik ditampung aman di <em>Draft Lokal</em> lalu dikirim serentak saat Anda klik <strong>Simpan Sekaligus →</strong> pada bilah mengambang di bawah layar.</p>
+              <div class="ws-io-grid">
+                <div class="ws-io-pill"><strong>Keuntungan Hemat Kuota</strong>10–30 suntingan matriks dikirim dalam 1 transaksi atomik cepat tanpa lag!</div>
+                <div class="ws-io-pill"><strong>Anti-Data Separuh</strong>Jika jaringan terputus, draft lokal tidak hilang dan database tidak korup.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="ws-num">04</div>
+            <div class="ws-body">
+              <h4>Simulasi Biaya Paket vs Klaim JKN &amp; Cek Kepatuhan Fornas</h4>
+              <p>Tinjau otomatis <em>Expected Unit Cost</em>, <em>Worst-Case Cost</em>, selisih margin terhadap plafon INA-CBG/iDRG, serta rasio kepatuhan obat Fornas (peringatan langsung muncul bila &lt;85% atau defisit).</p>
+              <div class="ws-io-grid">
+                <div class="ws-io-pill"><strong>Sumber Harga</strong>Katalog Mandiri (CSV/manual) atau Sync 1-Klik dari LUNIX COST.</div>
+                <div class="ws-io-pill"><strong>Evaluasi Cepat</strong>Langsung terlihat item mana yang paling membebani biaya paket.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-step">
+            <div class="ws-num">05</div>
+            <div class="ws-body">
+              <h4>Telaah Komite Medik, Pengesahan SHA-256, Cetak A4 &amp; Audit PMKP</h4>
+              <p>Ajukan ke status <code>IN_REVIEW</code> → Komite Medik/Direktur mengesahkan menjadi <code>APPROVED</code> (terkunci <strong>Segel Kriptografis SHA-256</strong>) → Cetak <strong>Lembar Resmi A4 Landscape Rekam Medis</strong> (lengkap kotak centang <code>☐</code>/<code>☐*</code>, kolom varians, &amp; blok TTD Ketua KSM, Komite Medik, Direktur) → Lakukan Audit Episode Pasien di menu <em>Audit Kepatuhan &amp; Varians</em>.</p>
+              <div class="ws-io-grid">
+                <div class="ws-io-pill"><strong>Ekspor Akreditasi</strong>PDF A4 Rekam Medis, CSV Excel-Safe, &amp; Kertas Kerja Audit 4-Tab Sheets.</div>
+                <div class="ws-io-pill"><strong>Revisi Terkontrol</strong>Perubahan tahun berikutnya otomatis membuat Versi v2 tanpa menghapus arsip v1.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>7.2 Matriks 5 Peran Akses (RBAC) di LUNIX PATHWAY</h3>
+        <div class="table-scroll">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>Kode Role</th>
+                <th>Posisi yang Tepat di RSUD</th>
+                <th>Hak Akses Utama &amp; Ruang Lingkup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>ADMIN</code></strong></td>
+                <td>Admin Sistem / Sekretariat Komite &amp; IT RS</td>
+                <td>Akses penuh: kelola profil RS, KSM, tambah domain PPA kustom, katalog, muat/reset dataset demo, pengesahan CP, serta log audit &amp; keamanan.</td>
+              </tr>
+              <tr>
+                <td><strong><code>KOMITE_MEDIK</code></strong></td>
+                <td>Ketua Komite Medik / Subkomite Mutu Profesi / Komite Keperawatan</td>
+                <td>Menyusun &amp; menelaah sejawat (<em>peer review</em>), mengesahkan versi CP (<code>APPROVED</code> + segel SHA-256), mengelola katalog klinis, dan mengevaluasi varians.</td>
+              </tr>
+              <tr>
+                <td><strong><code>CLINICIAN_PPA</code></strong></td>
+                <td>DPJP / Ketua KSM / PPJA / Case Manager</td>
+                <td>Merancang draft matriks CP dan menginput tilik kepatuhan/varians pasien khusus pada KSM/instalasi yang ditugaskan (<code>assigned_dept_ids</code>).</td>
+              </tr>
+              <tr>
+                <td><strong><code>CASEMIX_PMKP</code></strong></td>
+                <td>Tim Casemix JKN &amp; Komite Mutu PMKP</td>
+                <td>Memutakhirkan katalog biaya &amp; tarif klaim INA-CBG/iDRG, melakukan input batch audit kepatuhan rekam medis, dan mengekspor Kertas Kerja 4-Tab STARKES.</td>
+              </tr>
+              <tr>
+                <td><strong><code>AUDITOR</code></strong></td>
+                <td>Direksi RSUD, SPI, &amp; Surveyor Akreditasi (<em>Read-Only</em>)</td>
+                <td>Akses baca menyeluruh ke seluruh CP aktif/arsip, simulasi biaya JKN, dasbor Pareto varians PMKP, serta seluruh log audit &amp; keamanan tanpa hak edit.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="editorial-callout">
+          <strong>Siklus Dataset Demo → Produksi Riil &amp; Sinkronisasi LUNIX COST</strong>
+          • <strong>Coba Aman dengan Dataset Demo:</strong> Saat pertama dipasang, Admin dapat memuat dataset demo (berisi 3 CP lengkap, katalog RSUD, dan contoh audit episode) untuk pelatihan tim KSM. Begitu siap masuk tahap produksi riil, klik <strong>Kosongkan Data Demo</strong> di menu <em>KSM, Domain &amp; Reset Demo</em>—seluruh baris contoh terhapus bersih tanpa menghapus akun pengguna, profil RS, atau data riil yang sudah Anda buat.
+          <br>• <strong>Jembatan LUNIX COST (Opsional tapi Sangat Dianjurkan):</strong> Jika RSUD sudah memakai LUNIX COST, tempelkan <em>Spreadsheet ID</em> LUNIX COST di menu <em>Katalog &amp; Sync LUNIX Cost</em> agar seluruh harga satuan tindakan/kamar/lab/rad terbarui otomatis. Jika belum, RSUD tetap dapat menggunakan <strong>Katalog Mandiri</strong> (input manual atau impor CSV).
+        </div>
+
+        <div class="chapter-foot-nav">
+          <a href="#cp-bab-8" class="btn btn-secondary btn-sm"><span>Lanjut ke Bab VIII: Checklist, Glosarium &amp; FAQ →</span></a>
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Masuk LUNIX PATHWAY ↗</span></a>
+        </div>
+      </article>
+
+      <!-- ==================== BAB VIII (BARU) ==================== -->
+      <article id="cp-bab-8" class="chapter-section">
+        <header class="chapter-header">
+          <span class="chapter-num">Bab Kedelapan • Kesiapan STARKES</span>
+          <h2>Checklist Kesiapan Implementasi CP, Glosarium &amp; FAQ Klinis</h2>
+          <p class="chapter-subtitle">Pastikan delapan elemen ini siap agar tim KSM, Casemix, dan PMKP bisa langsung menghasilkan dokumen CP siap akreditasi.</p>
+        </header>
+
+        <div class="checklist-box" data-checklist-id="lunix_cp_readiness_v1">
+          <div class="checklist-head">
+            <h4>Daftar Periksa Kesiapan Tim RSUD Sebelum Menyusun di LUNIX PATHWAY</h4>
+            <div class="checklist-meta">
+              <span class="checklist-counter" data-cl-counter>0 / 8 Siap</span>
+              <button type="button" class="checklist-reset" data-cl-reset>Reset Centang</button>
+            </div>
+          </div>
+          <div class="checklist-bar-track"><div class="checklist-bar-fill" data-cl-bar></div></div>
+          <div class="checklist-items">
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp1"><span><span class="cl-title">1. Berita Acara Pemilihan Minimal 5 CP Prioritas (TKRS)</span><span class="cl-sub">Berdasarkan skoring High Volume, High Risk, High Cost, &amp; Problem-Prone bersama Komite Medik.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp2"><span><span class="cl-title">2. Dokumen PNPK Kemenkes &amp; PPK Rumah Sakit Aktif</span><span class="cl-sub">Menjadi sumber rujukan klinis resmi setiap tindakan dan obat di dalam matriks CP.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp3"><span><span class="cl-title">3. Kesepakatan Tim Multi-Profesi PPA per KSM</span><span class="cl-sub">Melibatkan DPJP, Perawat/Bidan PPJA, Apoteker Klinis, Dietisien, dan Fisioterapis.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp4"><span><span class="cl-title">4. Daftar Kode ICD-10, ICD-9-CM &amp; Tarif Klaim INA-CBG KRIS (Casemix)</span><span class="cl-sub">Disiapkan sesuai kelas RSUD agar evaluasi margin biaya paket akurat.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp5"><span><span class="cl-title">5. Katalog Harga Satuan (Spreadsheet ID LUNIX COST atau Daftar Tarif/HPP RS)</span><span class="cl-sub">Mencakup kamar rawat, tindakan bedah/medis, lab, radiologi, obat Fornas, dan BMHP.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp6"><span><span class="cl-title">6. Daftar Formularium RS Selaras Formularium Nasional (Fornas)</span><span class="cl-sub">Menjamin terapi medikamentosa di dalam CP memenuhi indikator mutu PKPO &amp; PPRA.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp7"><span><span class="cl-title">7. Target Indikator Mutu PMKP 7 (Kepatuhan CP ≥80% &amp; Kesesuaian LOS ≥85%)</span><span class="cl-sub">Ditetapkan dalam SK Direktur dan jadwal audit rekam medis bulanan/triwulanan.</span></span></label>
+            <label class="checklist-item"><input type="checkbox" data-cl-item="cp8"><span><span class="cl-title">8. Pembagian Akun 5 Role RBAC (Admin, Komite Medik, PPA, Casemix/PMKP, Auditor)</span><span class="cl-sub">Dikelola aman lewat Google Sheets dengan sandi ter-hash sebelum pelatihan pengguna.</span></span></label>
+          </div>
+        </div>
+
+        <h3>8.1 Glosarium Praktis 14 Istilah Kunci Clinical Pathway</h3>
+        <div class="glossary-grid">
+          <div class="glossary-card"><div class="glossary-term">PNPK &amp; PPK</div><p><strong>PNPK</strong> adalah pedoman kedokteran nasional (Menkes); <strong>PPK</strong> adalah adaptasi lokalnya di RSUD yang diturunkan menjadi matriks <em>Clinical Pathway</em>.</p></div>
+          <div class="glossary-card"><div class="glossary-term">PPA (Profesional Pemberi Asuhan)</div><p>Seluruh tenaga kesehatan yang terlibat langsung pada asuhan terintegrasi: DPJP, Perawat/Bidan (PPJA), Apoteker Klinis, Dietisien, dan Fisioterapis.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Kriteria Inklusi &amp; Eksklusi</div><p>Batas tegas pasien mana yang masuk alur CP baku (inklusi) dan pasien mana yang dikeluarkan karena komplikasi/komorbid berat (eksklusi).</p></div>
+          <div class="glossary-card"><div class="glossary-term">Mandatory vs Conditional</div><p><strong>Mandatory</strong> = asuhan wajib bagi 100% pasien CP; <strong>Conditional</strong> = hanya dikerjakan jika pemicu klinis muncul (dengan estimasi probabilitas %).</p></div>
+          <div class="glossary-card"><div class="glossary-term">Target LOS (Length of Stay)</div><p>Standar lama hari rawat inap ideal untuk satu diagnosis tanpa komplikasi—menjadi tolok ukur efisiensi mutu dan biaya JKN.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Expected vs Worst-Case Cost</div><p><strong>Expected</strong> = rata-rata biaya memperhitungkan probabilitas item kondisional; <strong>Worst-Case</strong> = batas atas biaya jika semua item kondisional terpakai.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Fornas &amp; PPRA</div><p><strong>Formularium Nasional</strong> (daftar obat rujukan JKN) dan <strong>Program Pengendalian Resistensi Antimikroba</strong> (mis. antibiotik profilaksis bedah dosis tunggal).</p></div>
+          <div class="glossary-card"><div class="glossary-term">Varians (Omission / Commission)</div><p>Penyimpangan dari alur CP: <em>Omission</em> (elemen wajib tidak dilakukan), <em>Commission</em> (tambahan tes/obat di luar CP), atau <em>LOS Delay</em>.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Taksonomi 4 Varians EPA</div><p>Pengelompokan akar penyebab varians ke 4 kelompok: <em>Patient</em> (pasien), <em>Clinician</em> (PPA), <em>System</em> (sistem RS), dan <em>Community</em> (keluarga).</p></div>
+          <div class="glossary-card"><div class="glossary-term">Preload 0ms &amp; Batched Save</div><p>Arsitektur cepat LUNIX PATHWAY: katalog dimuat sekali di awal (cari instan 0ms) dan banyak suntingan matriks disimpan sekaligus dalam 1 klik.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Pseudonimisasi RM (UU PDP)</div><p>Penyamaran satu arah Nomor Rekam Medis menjadi kode kriptografis <code>RM#...</code> agar data audit aman secara hukum namun tetap bebas duplikasi.</p></div>
+          <div class="glossary-card"><div class="glossary-term">Segel Kriptografis SHA-256</div><p>Sidik jari digital permanen saat CP berstatus <code>APPROVED</code> yang membuktikan dokumen resmi dan SK Direktur tidak diubah secara sepihak.</p></div>
+          <div class="glossary-card"><div class="glossary-term">PDCA (Plan-Do-Check-Act)</div><p>Siklus perbaikan mutu berkelanjutan dari hasil Pareto varians PMKP (mis. mempercepat jadwal IBS untuk menekan <em>LOS Delay</em>).</p></div>
+          <div class="glossary-card"><div class="glossary-term">STARKES TKRS &amp; PMKP 7</div><p>Standar Akreditasi RS Kemenkes (KMK 1128/2022) yang menilai penetapan 5 CP prioritas oleh pimpinan dan bukti evaluasi kepatuhan/efisiensinya.</p></div>
+        </div>
+
+        <h3>8.2 Tanya Jawab Lapangan (FAQ Klinis &amp; Akreditasi)</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>1. Apakah dokter melanggar aturan bila menyimpang dari CP saat kondisi pasien memburuk?</summary>
+            <div class="faq-answer"><strong>Sama sekali tidak.</strong> Keselamatan pasien selalu di atas dokumen CP. Dokter tetap mengambil keputusan klinis terbaik (<em>clinical judgment</em>) lalu mencatat penyimpangan tersebut pada kolom <strong>Varians Pasien (<code>PATIENT</code>)</strong> di lembar CP/RME. Jika komplikasi berat terjadi sejak awal, pasien masuk kriteria eksklusi CP.</div>
+          </details>
+          <details class="faq-item">
+            <summary>2. Bagaimana bila RSUD kami belum memakai aplikasi LUNIX COST? Apakah LUNIX PATHWAY tetap bisa dipakai?</summary>
+            <div class="faq-answer"><strong>Bisa 100%.</strong> LUNIX PATHWAY memiliki <strong>Katalog Mandiri</strong> bawaan yang bisa diisi manual atau lewat impor CSV (memakai estimasi biaya/tarif internal RS). Jika suatu saat RSUD mulai menjalankan LUNIX COST, Anda tinggal menempelkan <em>Spreadsheet ID</em> LUNIX COST untuk sinkronisasi otomatis.</div>
+          </details>
+          <details class="faq-item">
+            <summary>3. Mengapa saat menyusun matriks di LUNIX PATHWAY perubahan tidak langsung memutar loading ke server?</summary>
+            <div class="faq-answer">Itulah fitur <strong>Batched Delta-Save</strong>. Agar kerja tim KSM terasa secepat aplikasi desktop dan hemat kuota Google Apps Script, puluhan klik edit/tambah item ditampung aman di <em>Draft Lokal</em> lalu dikirim serentak dalam 1 transaksi atomik begitu Anda menekan tombol <strong>Simpan Sekaligus →</strong>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>4. Apakah aman menginput Nomor Rekam Medis pasien saat audit kepatuhan di Google Sheets?</summary>
+            <div class="faq-answer">Ya, karena <strong>Nomor RM mentah tidak pernah disimpan ke sel Google Sheets</strong>. Sebelum menulis ke database, server otomatis melakukan penyamaran satu arah <em>HMAC-SHA256 + Server Salt</em> menjadi kode samaran tetap (mis. <code>RM#8F3A21C9E0</code>), selaras dengan prinsip pelindungan data kesehatan pada UU PDP No. 27/2022 dan Permenkes 24/2022.</div>
+          </details>
+          <details class="faq-item">
+            <summary>5. Berapa jumlah sampel rekam medis yang dianjurkan untuk audit kepatuhan CP per triwulan?</summary>
+            <div class="faq-answer">Sesuai praktik umum indikator mutu PMKP STARKES, bila populasi kasus memenuhi kriteria inklusi ≤ 30 pasien/bulan maka diaudit seluruhnya (<em>total sampling</em>); bila jumlah kasus besar (&gt; 100 kasus/bulan), gunakan sampel acak representatif (umumnya minimal 30–50 episode per CP per triwulan) agar tren kepatuhan dan Pareto varians sahih secara statistik.</div>
+          </details>
+          <details class="faq-item">
+            <summary>6. Bagaimana cara memperbarui CP tahun depan tanpa menghapus jejak versi lama yang sudah disahkan?</summary>
+            <div class="faq-answer">Dokumen CP berstatus <code>APPROVED</code> terkunci segel SHA-256 demi integritas audit. Untuk pembaruan klinis atau tarif tahun berikutnya, cukup gunakan fitur <strong>Buat Versi Revisi</strong> di LUNIX PATHWAY—sistem otomatis mengarsipkan versi <code>v1</code> secara utuh dan membuka salinan <code>v2 (DRAFT)</code> siap ditelaah Komite Medik.</div>
+          </details>
+        </div>
+
+        <div class="chapter-foot-nav">
+          <button type="button" data-print-page class="btn btn-secondary btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Cetak Panduan &amp; Checklist (PDF)</span>
+          </button>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="clinical-pathway.html" class="btn btn-outline-teal btn-sm"><span>← Kembali ke Halaman CP</span></a>
+            <a href="simulasi.html#lab-cp-priority" class="btn btn-outline-teal btn-sm"><span>Buka 3 Lab Simulasi CP →</span></a>
             <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Masuk LUNIX PATHWAY ↗</span></a>
           </div>
         </div>
       </article>
+
+      <!-- Closing Banner Inside Monograph -->
+      <div class="closing-banner" style="margin-top:12px;">
+        <div>
+          <div class="eyebrow" style="color:#5EEAD4;"><span class="eyebrow-dot" style="background:#5EEAD4;"></span> Langkah Berikutnya</div>
+          <h2>Latih tim Anda di Lab Simulasi atau langsung buka LUNIX PATHWAY.</h2>
+          <p>
+            Coba skoring 5 prioritas STARKES, susun mini-matriks CP, dan uji audit PMKP + pseudonimisasi RM di portal sebelum mulai merancang dokumen resmi RSUD Anda.
+          </p>
+        </div>
+        <div class="closing-actions">
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-lg">
+            <span>Masuk LUNIX PATHWAY</span>
+            <svg class="icon-launch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="simulasi.html#lab-cp-priority" class="btn btn-ghost-dark btn-lg">
+            <span>Buka Lab Simulasi CP →</span>
+          </a>
+        </div>
+      </div>
+
     </main>
   </div>
 
@@ -368,11 +804,13 @@
     <div class="container footer-inner">
       <div style="display:flex; align-items:center; gap:12px;">
         <span class="brand-monogram" style="width:30px; height:30px; font-size:12px; border-radius:8px;">LX</span>
-        <span><strong>LUNIX PATHWAY</strong> — Monograf Clinical Pathway &amp; Dasar Hukum STARKES</span>
+        <span><strong>LUNIX PATHWAY</strong> — Monograf Clinical Pathway &amp; Dasar Hukum STARKES RSUD BLUD</span>
       </div>
       <div class="footer-links">
         <a href="clinical-pathway.html">Beranda CP</a>
         <a href="index.html">LUNIX Cost</a>
+        <a href="materi.html">Materi Unit Cost</a>
+        <a href="simulasi.html">Lab Simulasi</a>
         <a href="#cp-bab-1">Ke Atas ↑</a>
         <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer">Buka Aplikasi ↗</a>
       </div>

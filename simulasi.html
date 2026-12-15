@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorium Simulasi Interaktif Unit Cost &amp; Clinical Pathway — LUNIX Hospital Suite</title>
+  <meta name="description" content="Enam simulasi interaktif pra-aplikasi untuk RSUD Pemerintah BLUD: Split FTE & 4 Metode Overhead, AIC Cap-L & KSO, TDABC 80% & Tarif Permenkes 85/2015, Skoring 5 CP Prioritas STARKES, Mini-Studio Matriks CP vs INA-CBG/iDRG, serta Audit PMKP 7 & Pseudonimisasi RM UU PDP.">
+  <meta name="theme-color" content="#FCFCFB">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="readingProgressBar" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda LUNIX Hospital Suite">
+        <span class="brand-monogram" aria-hidden="true">LX</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">LUNIX LABS</span>
+          <span class="brand-tag">Unit Cost &amp; Clinical Pathway</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">LUNIX Cost</a>
+        <a href="clinical-pathway.html" class="nav-link">Clinical Pathway</a>
+        <a href="materi.html" class="nav-link">Materi Unit Cost</a>
+        <a href="materi-cp.html" class="nav-link">Materi CP</a>
+        <a href="simulasi.html" class="nav-link active">Lab Simulasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-hide-mobile">
+          <span>LUNIX COST ↗</span>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+          <span>LUNIX PATHWAY</span>
+          <svg class="icon-launch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="index.html" class="nav-link">Beranda LUNIX COST</a>
+      <a href="clinical-pathway.html" class="nav-link">Beranda LUNIX PATHWAY</a>
+      <a href="materi.html" class="nav-link">Monograf Unit Cost (Bab I–VIII)</a>
+      <a href="materi-cp.html" class="nav-link">Monograf Clinical Pathway (Bab I–VIII)</a>
+      <a href="#lab-uc-overhead" class="nav-link">Lab UC 1 — Split FTE &amp; 4 Metode Overhead</a>
+      <a href="#lab-uc-asset-kso" class="nav-link">Lab UC 2 — Aset Tua AIC Cap-L &amp; Kontrak KSO</a>
+      <a href="#lab-uc-tarif" class="nav-link">Lab UC 3 — TDABC 80%, BOR &amp; Tarif PMK 85</a>
+      <a href="#lab-cp-priority" class="nav-link">Lab CP 4 — Skoring 5 CP Prioritas STARKES</a>
+      <a href="#lab-cp-studio" class="nav-link">Lab CP 5 — Mini-Studio CP, Fornas &amp; INA-CBG</a>
+      <a href="#lab-cp-audit" class="nav-link">Lab CP 6 — Audit PMKP 7 &amp; Hash RM UU PDP</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & DIRECTORY ==================== -->
+  <section class="monograph-hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Laboratorium Latihan Pra-Aplikasi • Profil RSUD Pemerintah BLUD</div>
+      <h1>Enam Simulasi Interaktif <em>Unit Cost</em> &amp; <em>Clinical Pathway</em></h1>
+      <p class="lead">
+        Coba ubah angka, geser rasio, dan lihat langsung cara kerja pagar audit, rumus KMK 346/2025, Permenkes 85/2015, STARKES KMK 1128/2022, hingga perlindungan privasi UU PDP sebelum Anda menginput data riil di aplikasi.
+      </p>
+
+      <div class="filter-pills" role="group" aria-label="Saring laboratorium simulasi">
+        <button type="button" class="filter-pill active" data-lab-filter="ALL">Semua Laboratorium (6)</button>
+        <button type="button" class="filter-pill" data-lab-filter="UC">Unit Cost RSUD BLUD (3 Lab)</button>
+        <button type="button" class="filter-pill" data-lab-filter="CP">Clinical Pathway &amp; STARKES (3 Lab)</button>
+      </div>
+
+      <div class="lab-index-grid">
+        <a href="#lab-uc-overhead" class="lab-index-card" data-lab-cat="UC">
+          <span class="law-tag">Lab UC 01 • KMK 346/2025</span>
+          <strong>Split FTE 100% &amp; 4 Metode Overhead</strong>
+          <span>Pecah jadwal dokter lintas unit &amp; bandingkan Step-Down, Double Dist., Reciprocal, Direct.</span>
+        </a>
+        <a href="#lab-uc-asset-kso" class="lab-index-card" data-lab-cat="UC">
+          <span class="law-tag">Lab UC 02 • PP 71/2010 &amp; KSO</span>
+          <strong>Aset Tua (AIC Cap-L) &amp; Kontrak KSO</strong>
+          <span>Bandingkan depresiasi SAP vs AIC Cap-L &amp; uji penalti kuota minimum alat KSO vendor.</span>
+        </a>
+        <a href="#lab-uc-tarif" class="lab-index-card" data-lab-cat="UC">
+          <span class="law-tag">Lab UC 03 • Permenkes 85/2015</span>
+          <strong>TDABC 80%, BOR &amp; Rumus Tarif</strong>
+          <span>Hitung CCR per menit &amp; lihat selisih rugi rumus manual vs rumus eksak UC ÷ (1−p).</span>
+        </a>
+        <a href="#lab-cp-priority" class="lab-index-card" data-lab-cat="CP">
+          <span class="law-tag amber">Lab CP 04 • STARKES TKRS</span>
+          <strong>Skoring 5 CP Prioritas RSUD</strong>
+          <span>Uji bobot High Volume, High Risk, High Cost &amp; Problem-Prone hingga peringkat 1–5.</span>
+        </a>
+        <a href="#lab-cp-studio" class="lab-index-card" data-lab-cat="CP">
+          <span class="law-tag amber">Lab CP 05 • JKN &amp; Fornas</span>
+          <strong>Mini-Studio Matriks CP &amp; LOS</strong>
+          <span>Ubah item Wajib/Kondisional, cek obat Non-Fornas, &amp; lihat dampak LOS pada margin JKN.</span>
+        </a>
+        <a href="#lab-cp-audit" class="lab-index-card" data-lab-cat="CP">
+          <span class="law-tag amber">Lab CP 06 • PMKP 7 &amp; UU PDP</span>
+          <strong>Audit Kepatuhan &amp; Hash RM</strong>
+          <span>Hitung % kepatuhan elemen wajib, rekomendasi PDCA, &amp; uji pseudonimisasi SHA-256 RM.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6 INTERACTIVE LABS ==================== -->
+  <main class="container">
+    <div class="labs-stack">
+
+      <!-- ==================== LAB UC 1 ==================== -->
+      <section id="lab-uc-overhead" class="lab-card" data-lab-cat="UC">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag">LAB UC 01</span>
+              <span class="law-tag slate">KMK 346/2025</span>
+              <span class="law-tag slate">Tahap 2, 4 &amp; 6 LUNIX COST</span>
+            </div>
+            <h2>Split FTE SDM (Wajib 100%) &amp; Perbandingan 4 Metode Alokasi Overhead</h2>
+            <p>Pelajari mengapa jadwal kerja dokter spesialis harus dipecah tepat 100% dan bagaimana keempat metode distribusi Lapis 1 menjaga konservasi total biaya RS tetap Rp 800.000.000.</p>
+          </div>
+          <a href="materi.html#bab-3" class="btn btn-secondary btn-sm"><span>Baca Teori (Bab III–IV) →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <!-- Panel Kiri: Split FTE -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Pagar Audit 2 • Pembagian Waktu Efektif SDM</div>
+              <h3>Simulator Split FTE Dokter Spesialis</h3>
+              <p class="lab-panel-sub">Geser proporsi waktu kerja lintas ruang. Sistem menolak penyimpanan bila total kurang atau lebih dari 100%.</p>
+
+              <div class="lab-field" style="margin-bottom:14px;">
+                <label for="fteSalaryInput">Total Gaji &amp; Tunjangan Tetap / Tahun (Rp)</label>
+                <input type="number" id="fteSalaryInput" class="lab-input" value="180000000" min="12000000" step="6000000">
+              </div>
+
+              <div class="slider-group" style="margin-bottom:10px;">
+                <div class="slider-head">
+                  <label for="ftePoliRange">Poliklinik Spesialis</label>
+                  <span id="ftePoliOut" class="slider-val">55% • Rp 99.000.000</span>
+                </div>
+                <input type="range" id="ftePoliRange" class="editorial-range" min="0" max="100" step="5" value="55">
+              </div>
+
+              <div class="slider-group" style="margin-bottom:10px;">
+                <div class="slider-head">
+                  <label for="fteIbsRange">Instalasi Bedah Sentral (IBS/OK)</label>
+                  <span id="fteIbsOut" class="slider-val">30% • Rp 54.000.000</span>
+                </div>
+                <input type="range" id="fteIbsRange" class="editorial-range" min="0" max="100" step="5" value="30">
+              </div>
+
+              <div class="slider-group" style="margin-bottom:10px;">
+                <div class="slider-head">
+                  <label for="fteRanapRange">Visite Bangsal Rawat Inap KRIS</label>
+                  <span id="fteRanapOut" class="slider-val">15% • Rp 27.000.000</span>
+                </div>
+                <input type="range" id="fteRanapRange" class="editorial-range" min="0" max="100" step="5" value="15">
+              </div>
+
+              <div class="slider-group" style="margin-bottom:14px;">
+                <div class="slider-head">
+                  <label for="fteIgdRange">Jaga Konsulen IGD</label>
+                  <span id="fteIgdOut" class="slider-val">0% • Rp 0</span>
+                </div>
+                <input type="range" id="fteIgdRange" class="editorial-range" min="0" max="100" step="5" value="0">
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <span id="fteTotalPill" class="lab-status-pill ok">✓ Total FTE = 100% (Valid Siap Input)</span>
+                <button type="button" id="fteAutoBalanceBtn" class="btn btn-secondary btn-sm">Seimbangkan ke 100%</button>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: 4 Metode Overhead -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Lapis 1 • Anggaran Uji RS Rp 800.000.000</div>
+              <h3>Bandingkan 4 Metode Distribusi Overhead</h3>
+              <p class="lab-panel-sub">Awal: Manajemen Rp 100 Jt, IPS-RS Rp 60 Jt, Rawat Jalan Rp 200 Jt, Rawat Inap Rp 440 Jt.</p>
+
+              <div class="method-tabs" role="group" aria-label="Pilih metode alokasi overhead">
+                <button type="button" class="method-tab active" data-method-key="STEP_DOWN" aria-pressed="true">
+                  Step-Down <small>Acuan KMK 346/2025</small>
+                </button>
+                <button type="button" class="method-tab" data-method-key="DOUBLE_DIST" aria-pressed="false">
+                  Double Dist. <small>Alokasi 2 Tahap</small>
+                </button>
+                <button type="button" class="method-tab" data-method-key="RECIPROCAL" aria-pressed="false">
+                  Reciprocal <small>Eliminasi Gauss</small>
+                </button>
+                <button type="button" class="method-tab" data-method-key="DIRECT" aria-pressed="false">
+                  Direct <small>Pembanding Dasar</small>
+                </button>
+              </div>
+
+              <div class="alloc-result-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+                  <span id="simMethodCode" class="mono" style="font-size:11px; font-weight:700; color:var(--accent-deep);">STEP-DOWN (ACUAN KMK 346/2025)</span>
+                  <span class="mono" style="font-size:11px; color:var(--ink-3);">Konservasi: Δ Rp 0 ✓</span>
+                </div>
+                <div class="alloc-bar-row">
+                  <div class="alloc-bar-label">
+                    <span>Rawat Jalan (<span id="simP1Pct" class="mono">32,03%</span>)</span>
+                    <strong id="simP1Val" class="mono">Rp 256.250.000</strong>
+                  </div>
+                  <div class="alloc-bar-track"><div id="simP1Bar" class="alloc-bar-fill" style="width:32.03%;"></div></div>
+                </div>
+                <div class="alloc-bar-row">
+                  <div class="alloc-bar-label">
+                    <span>Rawat Inap (<span id="simP2Pct" class="mono">67,97%</span>)</span>
+                    <strong id="simP2Val" class="mono">Rp 543.750.000</strong>
+                  </div>
+                  <div class="alloc-bar-track"><div id="simP2Bar" class="alloc-bar-fill secondary" style="width:67.97%;"></div></div>
+                </div>
+              </div>
+              <div id="simMethodNote" class="alloc-note">
+                Unit penunjang diurutkan dari cakupan layanan terluas (Manajemen lebih dulu, lalu IPS-RS). Setelah membagikan seluruh saldonya, unit penunjang ditutup sehingga alur audit sangat jernih.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> KMK No. HK.01.07/MENKES/346/2025 (Top-Down <em>Step-Down</em>), WHO Hospital Costing Manual, &amp; FKM UI.</span>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Praktikkan di LUNIX COST ↗</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== LAB UC 2 ==================== -->
+      <section id="lab-uc-asset-kso" class="lab-card" data-lab-cat="UC">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag">LAB UC 02</span>
+              <span class="law-tag slate">SAP PP 71/2010 (PSAP 07)</span>
+              <span class="law-tag slate">PMK 129/2020 (KSO)</span>
+            </div>
+            <h2>Kalkulator Aset Tua (<em>AIC Cap-L</em> vs SAP) &amp; Evaluasi Kontrak KSO Alat</h2>
+            <p>Lihat secara langsung mengapa LUNIX COST menyarankan <strong>AIC Cap-L</strong> untuk gedung/alkes tua RSUD, serta bagaimana penalti kuota minimum KSO bisa membalikkan laba menjadi rugi.</p>
+          </div>
+          <a href="materi.html#kso-case" class="btn btn-secondary btn-sm"><span>Baca Studi Kasus KSO →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <!-- Panel Kiri: AIC Cap-L -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Pagar Audit 4 • Kebijakan Aset Tetap RSUD</div>
+              <h3>Garis Lurus SAP vs AIC Cap-L vs AIC Tanpa Batas</h3>
+              <p class="lab-panel-sub">Coba geser usia aset melewati umur ekonomisnya (<em>t &gt; L</em>) untuk melihat bedanya ketiga metode.</p>
+
+              <div class="lab-field-grid">
+                <div class="lab-field">
+                  <label for="aicIicInput">Harga Perolehan Awal / IIC (Juta Rp)</label>
+                  <input type="number" id="aicIicInput" class="lab-input" value="1200" min="50" step="50">
+                </div>
+                <div class="lab-field">
+                  <label for="aicLifeInput">Masa Manfaat Ekonomis L (Tahun)</label>
+                  <input type="number" id="aicLifeInput" class="lab-input" value="8" min="2" max="40" step="1">
+                </div>
+              </div>
+
+              <div class="slider-group" style="margin-bottom:12px;">
+                <div class="slider-head">
+                  <label for="aicAgeRange">Usia Pakai Aktual Aset (t)</label>
+                  <span id="aicAgeVal" class="slider-val">12 Tahun (Melewati L = 8 thn)</span>
+                </div>
+                <input type="range" id="aicAgeRange" class="editorial-range" min="1" max="30" step="1" value="12">
+              </div>
+
+              <div class="lab-field" style="margin-bottom:14px;">
+                <label for="aicInflInput">Asumsi Inflasi Tahunan (%)</label>
+                <input type="number" id="aicInflInput" class="lab-input" value="4" min="0" max="15" step="0.5">
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric">
+                  <span>Garis Lurus SAP (LO)</span>
+                  <strong id="aicOutSl">Rp 0</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>AIC Cap-L (Rekomendasi)</span>
+                  <strong id="aicOutCapL">Rp 205.285.358</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>AIC Tanpa Batas (Aktual t)</span>
+                  <strong id="aicOutRaw">Rp 240.154.833</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Pangkat Inflasi Efektif (t_eff)</span>
+                  <strong id="aicOutTeff">8 tahun (Cap L)</strong>
+                </div>
+              </div>
+              <div id="aicInsight" class="alloc-note" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- Panel Kanan: Simulator KSO -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Pagar Audit 5 • Alat Milik Vendor (Depresiasi RS = Rp 0)</div>
+              <h3>Uji Kelayakan 3 Skema Kontrak KSO</h3>
+              <p class="lab-panel-sub">Pada skema <em>Fee-per-Test</em> (kuota min 1.000 tes/bln), coba geser volume ke bawah 1.000 tes untuk melihat lonjakan biaya penalti.</p>
+
+              <div class="lab-field" style="margin-bottom:12px;">
+                <label for="ksoSchemaSelect">Pilih Skema Kontrak KSO Aktif</label>
+                <select id="ksoSchemaSelect" class="lab-select" style="font-family:var(--font-sans);">
+                  <option value="FEE_PER_TEST" selected>Fee-per-Test Rp 35.000 (Kuota Min 1.000 tes/bln)</option>
+                  <option value="FIXED_RENT">Sewa Tetap Bulanan Rp 38.000.000/bln (Alat + Reagen Dasar)</option>
+                  <option value="REV_SHARE">Revenue Sharing (Bagi Hasil Vendor 55% : RS 45%)</option>
+                </select>
+              </div>
+
+              <div class="slider-group" style="margin-bottom:12px;">
+                <div class="slider-head">
+                  <label for="ksoVolRange">Volume Pemeriksaan / Bulan</label>
+                  <span id="ksoVolVal" class="slider-val">1.200 tes / bulan</span>
+                </div>
+                <input type="range" id="ksoVolRange" class="editorial-range" min="200" max="2000" step="50" value="1200">
+              </div>
+
+              <div class="lab-field-grid">
+                <div class="lab-field">
+                  <label for="ksoTariffInput">Tarif RS per Tes (Rp)</label>
+                  <input type="number" id="ksoTariffInput" class="lab-input" value="65000" min="10000" step="5000">
+                </div>
+                <div class="lab-field">
+                  <label for="ksoInternalInput">Beban Internal RS/Tes (Rp)</label>
+                  <input type="number" id="ksoInternalInput" class="lab-input" value="18000" min="0" step="2000">
+                </div>
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric">
+                  <span>Beban KSO Efektif / Tes</span>
+                  <strong id="ksoOutVendorPerTest">Rp 35.000</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Total Unit Cost / Tes</span>
+                  <strong id="ksoOutTotalUc">Rp 53.000</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>Margin Bersih RS / Tes</span>
+                  <strong id="ksoOutMarginPerTest">+ Rp 12.000</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>Surplus / Defisit Bulanan</span>
+                  <strong id="ksoOutMonthlyNet">+ Rp 14.400.000</strong>
+                </div>
+              </div>
+              <div id="ksoInsight" class="alloc-note" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> PP No. 71/2010 (PSAP 07 Aset Tetap), FKM UI (AIC), &amp; PMK No. 129/PMK.05/2020 jo. PMK 202/2022 (Evaluasi KSO).</span>
+          <a href="materi.html#bab-3" class="btn btn-outline-teal btn-sm"><span>Pelajari 6 Pagar Audit →</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== LAB UC 3 ==================== -->
+      <section id="lab-uc-tarif" class="lab-card" data-lab-cat="UC">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag">LAB UC 03</span>
+              <span class="law-tag slate">KMK 346/2025 (TDABC 80%)</span>
+              <span class="law-tag slate">Permenkes 85/2015</span>
+            </div>
+            <h2>Kalkulator Lapis 2 (TDABC Menit Praktis 80%), BOR Normatif &amp; Tarif PMK 85/2015</h2>
+            <p>Hitung biaya tindakan berbasis menit praktis <em>TDABC</em> dan lihat bukti matematis mengapa rumus manual <code>UC × (1+p)</code> membuat kas Jasa Sarana RSUD tekor.</p>
+          </div>
+          <a href="materi.html#lapis-2" class="btn btn-secondary btn-sm"><span>Baca Rumus Lapis 2 →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <!-- Panel Kiri: TDABC 80% -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Lapis 2 Heterogen • KMK 346/2025 &amp; Kaplan-Anderson</div>
+              <h3>Simulator TDABC Radiologi / Laboratorium</h3>
+              <p class="lab-panel-sub">Kapasitas praktis = 80% waktu teoritis (mengakomodasi jeda kalibrasi alat &amp; pergantian pasien).</p>
+
+              <div class="lab-field-grid">
+                <div class="lab-field">
+                  <label for="tdPoolInput">Total Pool Biaya Unit / Thn (Juta Rp)</label>
+                  <input type="number" id="tdPoolInput" class="lab-input" value="600" min="50" step="25">
+                </div>
+                <div class="lab-field">
+                  <label for="tdTheoMinInput">Waktu Teoritis / Thn (Menit)</label>
+                  <input type="number" id="tdTheoMinInput" class="lab-input" value="120000" min="10000" step="5000">
+                </div>
+              </div>
+
+              <div class="slider-group" style="margin-bottom:12px;">
+                <div class="slider-head">
+                  <label for="tdDurRange">Durasi Tindakan (Menit)</label>
+                  <span id="tdDurVal" class="slider-val">12 menit (mis. Foto Thorax)</span>
+                </div>
+                <input type="range" id="tdDurRange" class="editorial-range" min="4" max="60" step="1" value="12">
+              </div>
+
+              <div class="lab-field-grid">
+                <div class="lab-field">
+                  <label for="tdBmhpInput">BMHP / Film / Reagen HPP (Rp)</label>
+                  <input type="number" id="tdBmhpInput" class="lab-input" value="25000" min="0" step="5000">
+                </div>
+                <div class="lab-field">
+                  <label for="tdJaspelInput">Jasa Baca / Dokter Langsung (Rp)</label>
+                  <input type="number" id="tdJaspelInput" class="lab-input" value="35000" min="0" step="5000">
+                </div>
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric">
+                  <span>Kapasitas Praktis (80%)</span>
+                  <strong id="tdOutPracMin">96.000 menit</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Capacity Cost Rate (CCR)</span>
+                  <strong id="tdOutCcr">Rp 6.250 / mnt</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Beban Kapasitas (Durasi × CCR)</span>
+                  <strong id="tdOutAlloc">Rp 75.000</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>Total Unit Cost Tindakan</span>
+                  <strong id="tdOutTotalUc">Rp 135.000</strong>
+                </div>
+              </div>
+              <div id="tdInsight" class="alloc-note" style="margin-top:12px;"></div>
+            </div>
+
+            <!-- Panel Kanan: BOR Normatif & Rumus Salah vs Benar PMK 85 -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Lapis 2 Homogen • Bangsal KRIS 40 TT (TFC Rp 3,504 M, VC Rp 175rb)</div>
+              <h3>BOR Normatif &amp; Uji Rumus Tarif PMK 85/2015</h3>
+              <p class="lab-panel-sub">Bandingkan langsung tarif eksak <code>UC ÷ (1−p)</code> dengan rumus manual keliru <code>UC × (1+p)</code>.</p>
+
+              <div class="slider-group" style="margin-bottom:12px;">
+                <div class="slider-head">
+                  <label for="borRangeInput">Hunian Aktual (BOR)</label>
+                  <span id="borRangeVal" class="slider-val">60% (8.760 hari rawat)</span>
+                </div>
+                <input type="range" id="borRangeInput" class="editorial-range" min="35" max="95" step="5" value="60">
+              </div>
+
+              <div class="lab-field" style="margin-bottom:12px;">
+                <label for="jaspelPropSelect">Target Porsi Jasa Pelayanan (Permenkes 85/2015)</label>
+                <select id="jaspelPropSelect" class="lab-select" style="font-family:var(--font-sans);">
+                  <option value="0.35">35% Jasa Pelayanan : 65% Jasa Sarana</option>
+                  <option value="0.40" selected>40% Jasa Pelayanan : 60% Jasa Sarana (Umum RSUD)</option>
+                  <option value="0.44">44% Jasa Pelayanan : 56% Jasa Sarana</option>
+                </select>
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric">
+                  <span>UC Aktual vs UC Normatif (80%)</span>
+                  <strong><span id="simUcActual">Rp 575.000</span> / <span id="simUcNorm" style="color:var(--accent-deep);">Rp 475.000</span></strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Idle Capacity / Hari Rawat</span>
+                  <strong id="simIdleCost">+ Rp 100.000</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>Tarif Benar: UC ÷ (1−p)</span>
+                  <strong id="simSuggestedTariff">Rp 791.667</strong>
+                </div>
+                <div class="sim-metric" style="background:#FFF5F6; border-color:#FECDD3;">
+                  <span style="color:#BE123C;">Tarif Keliru: UC × (1+p)</span>
+                  <strong id="simWrongTariff" style="color:#BE123C;">Rp 665.000</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Kebocoran Jasa Sarana bila Keliru</span>
+                  <strong id="simShortfallVal" style="color:#BE123C;">− Rp 76.000 / hari</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Titik Impas (BEP Sarana)</span>
+                  <strong id="simBepDays">11.680 hari (BOR 80%)</strong>
+                </div>
+              </div>
+              <div id="simBorInsight" class="alloc-note" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> KMK No. HK.01.07/MENKES/346/2025 (TDABC), Permenkes No. 85/2015 (Pola Tarif), &amp; Permendagri No. 79/2018 (Tarif BLUD).</span>
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Jalankan di LUNIX COST ↗</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== LAB CP 4 ==================== -->
+      <section id="lab-cp-priority" class="lab-card" data-lab-cat="CP">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag amber">LAB CP 04</span>
+              <span class="law-tag slate">STARKES KMK 1128/2022 (Bab TKRS)</span>
+              <span class="law-tag slate">Permenkes 755/2011</span>
+            </div>
+            <h2>Simulator Matriks Skoring 5 Clinical Pathway Prioritas STARKES</h2>
+            <p>Ubah skor 1–5 pada 4 kriteria wajib akreditasi (<em>High Volume 30%, High Risk 25%, High Cost 25%, Problem-Prone 20%</em>) atau ketik diagnosis RSUD Anda sendiri untuk melihat peringkat 5 prioritas secara otomatis.</p>
+          </div>
+          <a href="materi-cp.html#cp-bab-2" class="btn btn-secondary btn-sm"><span>Baca Kriteria TKRS →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <div class="lab-panel" style="padding:18px;">
+              <div class="eyebrow" style="margin-bottom:6px;">Input Penilaian Komite Medik &amp; Manajemen (Skala 1–5)</div>
+              <div class="table-scroll" style="margin:0;">
+                <table class="editorial-table" style="font-size:13px;">
+                  <thead>
+                    <tr>
+                      <th>Kandidat Diagnosis / Prosedur</th>
+                      <th class="num">Vol<br><small>30%</small></th>
+                      <th class="num">Risk<br><small>25%</small></th>
+                      <th class="num">Cost<br><small>25%</small></th>
+                      <th class="num">Var<br><small>20%</small></th>
+                    </tr>
+                  </thead>
+                  <tbody id="prioTableBody">
+                    <tr data-prio-row="0">
+                      <td><strong>Sectio Caesarea Elektif</strong><br><small style="color:var(--ink-3);">KSM Obgyn</small></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="5" aria-label="Volume SC"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="4" aria-label="Risiko SC"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="4" aria-label="Biaya SC"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="4" aria-label="Variasi SC"></td>
+                    </tr>
+                    <tr data-prio-row="1">
+                      <td><strong>Code Stroke Iskemik Akut</strong><br><small style="color:var(--ink-3);">KSM Saraf</small></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="3" aria-label="Volume Stroke"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="5" aria-label="Risiko Stroke"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="5" aria-label="Biaya Stroke"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="4" aria-label="Variasi Stroke"></td>
+                    </tr>
+                    <tr data-prio-row="2">
+                      <td><strong>Appendicitis Akut</strong><br><small style="color:var(--ink-3);">KSM Bedah</small></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="4" aria-label="Volume Appendicitis"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="4" aria-label="Risiko Appendicitis"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="4" aria-label="Biaya Appendicitis"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="4" aria-label="Variasi Appendicitis"></td>
+                    </tr>
+                    <tr data-prio-row="3">
+                      <td><strong>Pneumonia Komunitas</strong><br><small style="color:var(--ink-3);">KSM Penyakit Dalam</small></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="5" aria-label="Volume Pneumonia"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="3" aria-label="Risiko Pneumonia"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="3" aria-label="Biaya Pneumonia"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="4" aria-label="Variasi Pneumonia"></td>
+                    </tr>
+                    <tr data-prio-row="4">
+                      <td><strong>Demam Tifoid Anak</strong><br><small style="color:var(--ink-3);">KSM Anak</small></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="4" aria-label="Volume Tifoid"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="3" aria-label="Risiko Tifoid"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="3" aria-label="Biaya Tifoid"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="4" aria-label="Variasi Tifoid"></td>
+                    </tr>
+                    <tr data-prio-row="5">
+                      <td>
+                        <input type="text" id="prioCustomName" class="lab-input" value="Katarak Senilis (Fakoemulsifikasi)" style="font-family:var(--font-sans); font-size:12.5px; padding:5px 8px;" aria-label="Nama diagnosis kustom RS Anda">
+                        <small style="color:var(--accent-deep); display:block; margin-top:2px;">Ubah nama kasus RS Anda</small>
+                      </td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="v" min="1" max="5" value="4" aria-label="Volume Kustom"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="r" min="1" max="5" value="2" aria-label="Risiko Kustom"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="c" min="1" max="5" value="3" aria-label="Biaya Kustom"></td>
+                      <td class="num"><input type="number" class="score-input" data-prio-field="p" min="1" max="5" value="2" aria-label="Variasi Kustom"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Hasil Peringkat Otomatis • Rekomendasi SK Direktur</div>
+              <h3>Top 5 Clinical Pathway Prioritas Tahun Berjalan</h3>
+              <p class="lab-panel-sub">Urutan diperbarui otomatis saat Anda mengubah nilai 1–5 di tabel kiri.</p>
+
+              <div id="prioRankingList" class="studio-item-list"></div>
+
+              <div class="alloc-note" style="margin-top:12px;">
+                <strong>Catatan Akreditasi STARKES (Bab TKRS):</strong> Lampirkan tabel skoring ini bersama notulensi rapat Komite Medik sebagai bukti objektif pemilihan 5 CP prioritas pada saat telusur surveyor.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> STARKES KMK No. HK.01.07/MENKES/1128/2022 (Bab TKRS) &amp; Permenkes No. 755/2011 (Komite Medik).</span>
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Susun 5 CP di LUNIX PATHWAY ↗</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== LAB CP 5 ==================== -->
+      <section id="lab-cp-studio" class="lab-card" data-lab-cat="CP">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag amber">LAB CP 05</span>
+              <span class="law-tag slate">Permenkes 3/2023 &amp; Perpres 59/2024</span>
+              <span class="law-tag slate">Fornas KMK 2197/2023</span>
+            </div>
+            <h2>Mini-Studio Matriks CP: Wajib vs Kondisional, Kepatuhan Fornas &amp; Varians LOS</h2>
+            <p>Rasakan langsung cara kerja <strong>Studio Matriks CP</strong>: aktifkan/nonaktifkan item obat Non-Fornas, ubah probabilitas pemeriksaan kondisional, dan geser varians keterlambatan pulang (LOS) untuk melihat efeknya pada margin INA-CBG / iDRG.</p>
+          </div>
+          <a href="materi-cp.html#cp-bab-4" class="btn btn-secondary btn-sm"><span>Baca Rumus Paket CP →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <!-- Panel Kiri: Mini Matrix Controls -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:6px;">1. Pilih Kasus RSUD &amp; Atur Item Matriks</div>
+              <div class="filter-pills" style="margin:0 0 14px;" role="group" aria-label="Pilih preset Clinical Pathway">
+                <button type="button" class="filter-pill active" data-studio-preset="SC_ELEKTIF">Sectio Caesarea (3 Hr)</button>
+                <button type="button" class="filter-pill" data-studio-preset="APPENDECTOMY">Appendicitis Akut (3 Hr)</button>
+                <button type="button" class="filter-pill" data-studio-preset="CODE_STROKE">Code Stroke (5 Hr)</button>
+              </div>
+
+              <div id="studioItemsHost" class="studio-item-list"></div>
+
+              <div class="slider-group" style="margin:14px 0 0;">
+                <div class="slider-head">
+                  <label for="studioLosRange">Varians Keterlambatan Pulang (LOS Delay)</label>
+                  <span id="studioLosVal" class="slider-val">Tepat Target (3 hari)</span>
+                </div>
+                <input type="range" id="studioLosRange" class="editorial-range" min="0" max="3" step="1" value="0">
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Live Financial & Fornas Evaluation -->
+            <div class="lab-panel">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                <div id="studioCaseMeta" class="eyebrow" style="margin:0;">O-6-10-I • SECTIO CAESAREA ELEKTIF</div>
+                <select id="studioClaimMode" class="lab-select" style="width:auto; padding:5px 10px; font-family:var(--font-sans); font-size:12px;">
+                  <option value="INACBG" selected>Plafon INA-CBG KRIS</option>
+                  <option value="IDRG">Simulasi Transisi iDRG</option>
+                </select>
+              </div>
+              <h3>Evaluasi Biaya Paket, Fornas &amp; Margin JKN</h3>
+
+              <div class="alloc-result-box">
+                <div class="alloc-bar-label">
+                  <span>Rasio Expected Cost terhadap Plafon Klaim</span>
+                  <strong id="studioRatioTxt" class="mono">89,2%</strong>
+                </div>
+                <div class="alloc-bar-track"><div id="studioRatioBar" class="alloc-bar-fill" style="width:89.2%;"></div></div>
+              </div>
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric accent">
+                  <span>Expected Unit Cost Paket</span>
+                  <strong id="studioExpUc">Rp 4.863.000</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Worst-Case Cost (100% Item)</span>
+                  <strong id="studioWorstUc">Rp 4.899.000</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Plafon Klaim Acuan</span>
+                  <strong id="studioClaimVal">Rp 5.450.000</strong>
+                </div>
+                <div class="sim-metric accent">
+                  <span>Selisih / Margin Episode</span>
+                  <strong id="studioMarginVal">+ Rp 587.000</strong>
+                </div>
+              </div>
+
+              <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <span id="studioFornasBadge" class="lab-status-pill ok">✓ Kepatuhan Obat Fornas: 100% (Target ≥85%)</span>
+              </div>
+
+              <div id="studioInsight" class="alloc-note" style="margin-top:12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> KMK 346/2025, Permenkes No. 3/2023 (INA-CBG), Perpres No. 59/2024 (KRIS/iDRG), &amp; KMK 2197/2023 (Fornas).</span>
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka Studio Matriks Penuh ↗</span></a>
+        </div>
+      </section>
+
+      <!-- ==================== LAB CP 6 ==================== -->
+      <section id="lab-cp-audit" class="lab-card" data-lab-cat="CP">
+        <div class="lab-card-head">
+          <div>
+            <div class="lab-badge-row">
+              <span class="law-tag amber">LAB CP 06</span>
+              <span class="law-tag slate">STARKES PMKP 7</span>
+              <span class="law-tag slate">UU PDP No. 27/2022</span>
+              <span class="law-tag slate">Permenkes 24/2022</span>
+            </div>
+            <h2>Simulator Audit Kepatuhan PMKP 7, Varians EPA &amp; Pseudonimisasi RM (UU PDP)</h2>
+            <p>Coba ketik Nomor Rekam Medis uji coba untuk melihat bagaimana server menyamarkannya satu arah (SHA-256), lalu centang elemen wajib CP untuk menghitung status kepatuhan &amp; tindak lanjut PDCA.</p>
+          </div>
+          <a href="materi-cp.html#cp-bab-5" class="btn btn-secondary btn-sm"><span>Baca Bab Audit &amp; UU PDP →</span></a>
+        </div>
+
+        <div class="lab-card-body">
+          <div class="lab-split">
+            <!-- Panel Kiri: RM Input + 6 Mandatory Checklist -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Langkah 1 • Samarkan RM &amp; Tilik 6 Elemen Wajib CP</div>
+              <h3>Lembar Tilik Audit 1 Episode Pasien</h3>
+
+              <div class="lab-field" style="margin-bottom:10px;">
+                <label for="auditRmInput">Ketik Nomor Rekam Medis Uji Coba (Tidak Pernah Disimpan Mentah)</label>
+                <input type="text" id="auditRmInput" class="lab-input" value="00-48-21-90" maxlength="24">
+              </div>
+
+              <div class="hash-preview-box">
+                <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#94A3B8; font-family:var(--font-mono);">Kode Samaran Tersimpan di Google Sheets (HMAC-SHA256 + Salt)</div>
+                <code id="auditRmHashOut">RM#...</code>
+              </div>
+
+              <div style="font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:8px;">Centang Elemen Wajib CP yang Terlaksana (Target LOS = 3 Hari):</div>
+              <div class="checklist-items" style="gap:7px; margin-bottom:14px;">
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem checked><span><span class="cl-title" style="font-size:13px;">1. Asesmen Awal DPJP &amp; PPJA Lengkap (&lt;24 Jam)</span></span></label>
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem checked><span><span class="cl-title" style="font-size:13px;">2. Pemeriksaan Lab Pra-Op Wajib Lengkap</span></span></label>
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem checked><span><span class="cl-title" style="font-size:13px;">3. Antibiotik Profilaksis Cefazolin Tepat Waktu (PPRA)</span></span></label>
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem checked><span><span class="cl-title" style="font-size:13px;">4. Prosedur Tindakan &amp; Lepas Kateter &lt;24 Jam</span></span></label>
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem checked><span><span class="cl-title" style="font-size:13px;">5. Mobilisasi Dini &amp; Asuhan Gizi TKTP Hari ke-2</span></span></label>
+                <label class="checklist-item" style="padding:8px 11px;"><input type="checkbox" data-audit-elem><span><span class="cl-title" style="font-size:13px;">6. Rekonsiliasi Obat Fornas &amp; Edukasi Pulang</span></span></label>
+              </div>
+
+              <div class="lab-field-grid" style="margin-bottom:0;">
+                <div class="lab-field">
+                  <label for="auditActualLos">Lama Rawat Aktual (Hari)</label>
+                  <input type="number" id="auditActualLos" class="lab-input" value="4" min="1" max="14" step="1">
+                </div>
+                <div class="lab-field">
+                  <label for="auditVarCat">Akar Penyebab Varians (EPA)</label>
+                  <select id="auditVarCat" class="lab-select" style="font-family:var(--font-sans);">
+                    <option value="NONE">Tidak Ada Varians</option>
+                    <option value="SYSTEM" selected>SYSTEM — Antrean IBS / Hasil Lab / Stok</option>
+                    <option value="CLINICIAN">CLINICIAN — Terlewat Elemen / Non-Fornas</option>
+                    <option value="PATIENT">PATIENT — Komplikasi / Komorbid Klinis</option>
+                    <option value="COMMUNITY">COMMUNITY — Kendala Keluarga / Penjemputan</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: PMKP 7 Scoring & PDCA -->
+            <div class="lab-panel">
+              <div class="eyebrow" style="margin-bottom:4px;">Langkah 2 • Penilaian Indikator Mutu PMKP 7</div>
+              <h3>Hasil Audit Episode &amp; Tindak Lanjut PDCA</h3>
+
+              <div class="sim-metrics-grid" style="margin-bottom:14px;">
+                <div class="sim-metric accent">
+                  <span>Skor Kepatuhan Elemen Wajib</span>
+                  <strong id="auditCompPct">83,3% (5 / 6)</strong>
+                </div>
+                <div class="sim-metric">
+                  <span>Aktual vs Target LOS</span>
+                  <strong id="auditLosTxt">4 vs 3 Hari (+1 Hr)</strong>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+                <span id="auditCompBadge" class="lab-status-pill ok">✓ PATUH STANDAR CP (≥ 80%)</span>
+                <span id="auditLosBadge" class="lab-status-pill warn">⚠ LOS DELAY (+1 Hari)</span>
+              </div>
+
+              <div id="auditPdcaBox" class="editorial-callout" style="margin:0 0 14px;"></div>
+
+              <div class="alloc-note">
+                <strong>Bukti Telusur Surveyor STARKES:</strong> Di dalam aplikasi LUNIX PATHWAY, seluruh episode pasien otomatis dirangkum menjadi grafik tren kepatuhan, Diagram Pareto Varians, dan Kertas Kerja Audit Google Sheets 4-Tab siap unduh.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-law-foot">
+          <span><strong>Dasar Hukum:</strong> STARKES KMK 1128/2022 (PMKP 7), Permenkes 24/2022 (RME), UU No. 27/2022 (UU PDP), &amp; EPA Variance Taxonomy.</span>
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka Modul Audit PMKP ↗</span></a>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <div class="closing-banner">
+        <div>
+          <div class="eyebrow" style="color:#5EEAD4;"><span class="eyebrow-dot" style="background:#5EEAD4;"></span> Siap Menjalankan Data RSUD Anda</div>
+          <h2>Sudah paham alur dan hitungannya? Masuk ke ruang kerja produksi.</h2>
+          <p>Pilih <strong>LUNIX COST</strong> untuk menghitung biaya satuan &amp; tarif RSUD BLUD, atau <strong>LUNIX PATHWAY</strong> untuk menyusun matriks Clinical Pathway &amp; audit STARKES.</p>
+        </div>
+        <div class="closing-actions">
+          <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-on-dark">
+            <span>Masuk LUNIX COST ↗</span>
+          </a>
+          <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+            <span>Masuk LUNIX PATHWAY ↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="brand-monogram" style="width:30px; height:30px; font-size:12px; border-radius:8px;">LX</span>
+        <span><strong>LUNIX Hospital Suite</strong> — Laboratorium Simulasi Unit Cost &amp; Clinical Pathway RSUD BLUD</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">LUNIX Cost</a>
+        <a href="clinical-pathway.html">Clinical Pathway</a>
+        <a href="materi.html">Materi Unit Cost</a>
+        <a href="materi-cp.html">Materi CP</a>
+        <a href="#lab-uc-overhead">Ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
