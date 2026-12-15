@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id" class="landing-snap">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNIX CLINICAL PATHWAY — Alur Klinis Terintegrasi, Kendali Biaya JKN &amp; Mutu STARKES</title>
+  <meta name="description" content="LUNIX Clinical Pathway membantu rumah sakit merancang matriks asuhan multi-profesi (Hari, Fase, & Jam), menyandingkan biaya paket terhadap klaim INA-CBG/iDRG, serta mengaudit kepatuhan dan varians pasien sesuai STARKES KMK 1128/2022.">
+  <meta name="theme-color" content="#FCFCFB">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LUNIX CLINICAL PATHWAY — Standar Asuhan Klinis Terukur">
+  <meta property="og:description" content="Matriks Clinical Pathway multi-profesi hemat kuota (Preload 0ms & Batched Save), terhubung dengan LUNIX Cost dan standar akreditasi STARKES Kemenkes.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="readingProgressBar" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#cp-beranda" class="brand-link" aria-label="Beranda LUNIX Clinical Pathway">
+        <span class="brand-monogram" aria-hidden="true">LX</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">LUNIX PATHWAY</span>
+          <span class="brand-tag">Clinical Governance &amp; STARKES</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Bagian">
+        <a href="#cp-beranda" class="nav-link active" data-screen-nav="cp-beranda">Ikhtisar</a>
+        <a href="#cp-alur" class="nav-link" data-screen-nav="cp-alur">Alur 5 Tahap</a>
+        <a href="#cp-kapabilitas" class="nav-link" data-screen-nav="cp-kapabilitas">Arsitektur</a>
+        <a href="#cp-simulasi" class="nav-link" data-screen-nav="cp-simulasi">Simulasi CP</a>
+        <a href="#cp-pustaka" class="nav-link" data-screen-nav="cp-pustaka">Dasar Hukum</a>
+        <a href="index.html" class="nav-link">LUNIX Cost</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="materi-cp.html" class="btn btn-secondary btn-sm btn-hide-mobile">
+          <span>Panduan CP</span>
+          <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+          <span>Masuk ke Aplikasi</span>
+          <svg class="icon-launch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNavDrawer" class="mobile-nav-drawer">
+      <a href="#cp-beranda" class="nav-link">01 — Ikhtisar Clinical Pathway</a>
+      <a href="#cp-alur" class="nav-link">02 — Alur Penyusunan 5 Tahap</a>
+      <a href="#cp-kapabilitas" class="nav-link">03 — Arsitektur &amp; Integrasi LUNIX Cost</a>
+      <a href="#cp-simulasi" class="nav-link">04 — Simulasi Biaya &amp; Varians LOS</a>
+      <a href="#cp-pustaka" class="nav-link">05 — Panduan &amp; Dasar Hukum</a>
+      <a href="index.html" class="nav-link">Beralih ke LUNIX COST (Unit Cost)</a>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
+        <a href="materi-cp.html" class="btn btn-secondary btn-sm" style="flex:1;">Baca Panduan CP</a>
+        <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="flex:1;">Masuk ke Aplikasi ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Right-Side 5-Screen Navigation Rail -->
+  <nav class="screen-rail" aria-label="Indeks Layar">
+    <a href="#cp-beranda" class="rail-dot active" data-rail-target="cp-beranda" title="01 — Ikhtisar Clinical Pathway">01</a>
+    <a href="#cp-alur" class="rail-dot" data-rail-target="cp-alur" title="02 — Alur 5 Tahap">02</a>
+    <a href="#cp-kapabilitas" class="rail-dot" data-rail-target="cp-kapabilitas" title="03 — Arsitektur & Integrasi">03</a>
+    <a href="#cp-simulasi" class="rail-dot" data-rail-target="cp-simulasi" title="04 — Simulasi Paket CP">04</a>
+    <a href="#cp-pustaka" class="rail-dot" data-rail-target="cp-pustaka" title="05 — Panduan & Portal">05</a>
+  </nav>
+
+  <main>
+    <!-- ==================== SCREEN 01: MINIMALIST EXECUTIVE HERO ==================== -->
+    <section id="cp-beranda" class="screen-section screen-hero" data-screen-id="cp-beranda">
+      <div class="hero-nkri-bg" aria-hidden="true">
+        <img src="assets/img/nkri-outline.svg" alt="" width="1600" height="900">
+      </div>
+
+      <div class="container">
+        <div class="hero-center-wrap">
+          <div class="hero-kicker">
+            <span class="eyebrow-dot"></span>
+            <span>STARKES KMK 1128/2022 • Permenkes 1438/2010 • Kendali Mutu &amp; Biaya</span>
+          </div>
+
+          <h1 class="hero-display">
+            Standar Asuhan Klinis<br>dalam <span class="serif-accent">Satu Alur</span> Terukur.
+          </h1>
+
+          <p class="hero-sub">
+            Menyatukan matriks asuhan multi-profesi berbasis waktu, simulasi biaya paket terhadap klaim JKN, serta audit kepatuhan dan varians pasien yang siap akreditasi.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+              <span>Masuk ke LUNIX PATHWAY</span>
+              <svg class="icon-launch" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a href="materi-cp.html" class="btn btn-secondary btn-lg">
+              <span>Baca Panduan &amp; Dasar Hukum</span>
+              <svg class="icon-shift" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="hero-pillar">
+              <strong>3 Mode Sumbu Waktu</strong>
+              <span>Hari Rawat, Fase Klinis &amp; Golden-Hour</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Preload &amp; Batch Save</strong>
+              <span>Cari Katalog 0ms &amp; 1× Simpan Atomik</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Audit PMKP &amp; UU PDP</strong>
+              <span>Kepatuhan ≥80% &amp; RM Tersamar Aman</span>
+            </div>
+          </div>
+
+          <a href="#cp-alur" class="scroll-cue">
+            <span>02 / Alur Penyusunan 5 Tahap</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 02: ALUR 5 TAHAP & KETELITIAN KLINIS ==================== -->
+    <section id="cp-alur" class="screen-section surface-white" data-screen-id="cp-alur">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 02 / Tata Kelola Penyusunan Clinical Pathway</div>
+            <h2>Tiga pilar yang membuat alur klinis hidup di ruang rawat.</h2>
+            <p>Dirancang bersama alur kerja KSM, Komite Medik, Farmasi Klinis, dan Casemix agar tidak berhenti sebagai dokumen cetak semata.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi-cp.html#cp-bab-3" class="btn btn-secondary btn-sm">
+              <span>Pelajari Alur 5 Tahap</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Buka Studio CP</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="editorial-triad">
+          <article class="triad-card">
+            <div class="triad-num">01</div>
+            <h3>Kriteria Inklusi &amp; Eksklusi yang Tegas</h3>
+            <p>
+              Berpijak pada hirarki PNPK → PPK → Clinical Pathway (Permenkes 1438/2010), setiap CP membatasi secara jelas diagnosis ICD-10/9, syarat pasien masuk jalur baku, serta kondisi komplikasi yang menjadi batas <em>drop-out</em> klinis.
+            </p>
+            <div class="triad-rule">Acuan: Permenkes 1438/2010 &amp; STARKES Bab TKRS.</div>
+          </article>
+
+          <article class="triad-card">
+            <div class="triad-num">02</div>
+            <h3>Matriks PPA Instan &amp; Simpan Batch</h3>
+            <p>
+              Katalog tindakan, obat Fornas, dan pemeriksaan penunjang di-<em>preload</em> ke memori browser agar pencarian berjalan 0ms. Seluruh perubahan lintas hari rawat ditampung lokal lalu dikirim dalam satu transaksi atomik.
+            </p>
+            <div class="triad-rule">Efisiensi: Hemat kuota GAS &amp; bebas data tersimpan separuh.</div>
+          </article>
+
+          <article class="triad-card">
+            <div class="triad-num">03</div>
+            <h3>Segel Pengesahan &amp; Lembar Cetak Resmi</h3>
+            <p>
+              Pengesahan Komite Medik dan SK Direktur mengunci versi CP dengan segel SHA-256 permanen serta menghasilkan formulir cetak A4 siap pakai di rekam medis—lengkap dengan kotak paraf harian PPA.
+            </p>
+            <div class="triad-rule">Acuan: Permenkes 755/2011 tentang Komite Medik RS.</div>
+          </article>
+        </div>
+
+        <div class="section-action-bar" style="margin-top:20px; padding:15px 22px;">
+          <div class="section-action-copy">
+            <strong>Katalog Demo Bawaan &amp; Fitur Reset Bersih Siap Produksi</strong>
+            <span>Uji coba langsung pada 3 contoh CP realistis, lalu bersihkan data demo dalam 1 klik ketika siap mengisi data asli RS.</span>
+          </div>
+          <div class="section-action-btns">
+            <a href="materi-cp.html#cp-bab-2" class="btn btn-outline-teal btn-sm">
+              <span>Standar Akreditasi STARKES →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 03: ARSITEKTUR & INTEGRASI LUNIX COST ==================== -->
+    <section id="cp-kapabilitas" class="screen-section surface-canvas" data-screen-id="cp-kapabilitas">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 03 / Arsitektur &amp; Integrasi Ekosistem</div>
+            <h2>Fleksibel bagi klinisi, presisi bagi Casemix dan auditor mutu.</h2>
+            <p>Terhubung langsung dengan basis biaya satuan LUNIX Cost sekaligus berdiri penuh secara mandiri untuk kebutuhan klinis RS.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi-cp.html#cp-bab-4" class="btn btn-secondary btn-sm">
+              <span>Lihat Rumus Biaya CP</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Masuk ke Aplikasi</span>
+              <svg class="icon-launch" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-7">
+            <div>
+              <div class="eyebrow">Matriks Multi-Dimensi • 9+ Domain PPA</div>
+              <h3>Mendukung Hari Rawat, Fase Klinis &amp; Golden-Hour</h3>
+              <p>
+                Setiap baris domain asuhan (Asesmen, Lab, Radiologi, Tindakan, Obat Fornas, Gizi, Mobilisasi, Edukasi, Outcome) dapat dikustomisasi Admin. Item dibedakan tegas antara <strong>Wajib (100%)</strong> dan <strong>Kondisional</strong> sesuai probabilitas indikasi klinis.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">Mode DAY / PHASE / HOUR</span>
+                <span class="spec-pill">Custom Domain PPA</span>
+                <span class="spec-pill">Mode Tilik Ruangan (Bedside)</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">Salin Kolom Hari &amp; Kloning CP dalam 1 Klik</span>
+              <a href="materi-cp.html#cp-bab-3" class="btn btn-outline-teal btn-sm"><span>Detail Matriks →</span></a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-5 dark-panel">
+            <div>
+              <div class="eyebrow" style="color:#5EEAD4;">Ekosistem Terhubung</div>
+              <h3>Jembatan Sinkronisasi LUNIX Cost</h3>
+              <p>
+                Tarik otomatis daftar layanan dan hasil perhitungan <em>Unit Cost</em> (KMK 346/2025) langsung dari Spreadsheet <strong>LUNIX Cost</strong> menggunakan ID Spreadsheet—atau kelola katalog secara mandiri dan via impor CSV.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">Sync Spreadsheet ID</span>
+                <span class="spec-pill">Impor CSV Batch</span>
+                <span class="spec-pill">Expected vs Worst-Case</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:#94A3B8;">KMK 346/2025 &amp; Permenkes 3/2023</span>
+              <a href="index.html" class="btn btn-ghost-dark btn-sm"><span>Lihat LUNIX Cost →</span></a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-6">
+            <div>
+              <div class="eyebrow">Audit Mutu STARKES • PMKP 7</div>
+              <h3>Audit Kepatuhan Batch &amp; Pareto Varians</h3>
+              <p>
+                Rekap puluhan sampel kasus pasien dalam 1 kali kirim untuk mengukur <code>% Kepatuhan CP</code>, kesesuaian LOS, dan empat akar varians (Pasien, Klinisi, Sistem RS, Keluarga)—lengkap dengan ekspor Kertas Kerja 4-Tab Google Sheets.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">Target Kepatuhan ≥ 80%</span>
+                <span class="spec-pill">4 Taksonomi Varians EPA</span>
+                <span class="spec-pill">Kertas Kerja 4-Tab</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">Siap Bukti Telusur Surveyor STARKES</span>
+              <a href="materi-cp.html#cp-bab-5" class="btn btn-outline-teal btn-sm"><span>Metodologi Varians →</span></a>
+            </div>
+          </article>
+
+          <article class="bento-card bento-6">
+            <div>
+              <div class="eyebrow">Keamanan &amp; Privasi Rekam Medis</div>
+              <h3>5 Peran KSM &amp; Pseudonimisasi RM (UU PDP)</h3>
+              <p>
+                Akses dipisahkan untuk <em>Admin, Komite Medik, DPJP/PPJA per KSM, Casemix/PMKP, &amp; Auditor</em>. Nomor Rekam Medis pasien otomatis disamarkan satu arah (<code>RM#...</code>) agar aman sesuai UU No. 27/2022 &amp; Permenkes 24/2022.
+              </p>
+              <div class="pill-list">
+                <span class="spec-pill">5 Role RBAC + Scope KSM</span>
+                <span class="spec-pill">RM Hash HMAC-SHA256</span>
+                <span class="spec-pill">Log Audit &amp; Keamanan</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <span class="mono" style="font-size:11.5px; color:var(--ink-3);">Zero-Trust + Jurnal Atomik Anti Data Separuh</span>
+              <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm"><span>Buka Aplikasi ↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 04: SIMULASI PAKET CLINICAL PATHWAY ==================== -->
+    <section id="cp-simulasi" class="screen-section surface-white" data-screen-id="cp-simulasi">
+      <div class="container">
+        <div class="screen-top-row">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 04 / Simulasi Kendali Biaya &amp; Varians LOS</div>
+            <h2>Amati dampak kepatuhan lama rawat terhadap plafon klaim JKN.</h2>
+            <p>Pilih salah satu model preset Clinical Pathway di bawah dan geser varians tambahan hari rawat untuk melihat pergeseran margin.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi-cp.html#cp-bab-4" class="btn btn-secondary btn-sm">
+              <span>Rumus Expected Cost</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">
+              <span>Susun CP RS Anda ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="sandbox-shell">
+          <!-- Panel Kiri: Pilihan Model CP & Slider Varians LOS -->
+          <div class="sandbox-panel">
+            <div class="eyebrow" style="margin-bottom:4px;">Model Preset Dataset Demo LUNIX Pathway</div>
+            <h3>Pilih Kasus Clinical Pathway</h3>
+            <p class="sandbox-sub">Seluruh angka biaya paket diturunkan dari katalog satuan RSUD Kelas B (KRIS).</p>
+
+            <div class="method-tabs" style="grid-template-columns:1fr;" role="group" aria-label="Pilih contoh Clinical Pathway">
+              <button type="button" class="method-tab active" data-cp-sim-key="SC_ELEKTIF" aria-pressed="true">
+                Sectio Caesarea Elektif Tanpa Penyulit
+                <small>KSM Obgyn • Mode Hari Rawat (Target LOS 3 Hari) • INA-CBG O-6-10-I</small>
+              </button>
+              <button type="button" class="method-tab" data-cp-sim-key="APPENDECTOMY" aria-pressed="false">
+                Appendicitis Akut Tanpa Perforasi (Appendectomy)
+                <small>KSM Bedah • Mode Hari Rawat (Target LOS 3 Hari) • INA-CBG K-1-13-I</small>
+              </button>
+              <button type="button" class="method-tab" data-cp-sim-key="CODE_STROKE" aria-pressed="false">
+                Code Stroke Iskemik Akut (Golden-Hour Trombolisis)
+                <small>KSM Saraf • Mode Jendela Jam + Unit Stroke (5 Hari) • INA-CBG G-4-14-II</small>
+              </button>
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-head">
+                <label for="cpExtraLosInput">Keterlambatan Pulang (LOS Delay)</label>
+                <span id="cpExtraLosVal" class="slider-val">Tepat Target (3 hari)</span>
+              </div>
+              <input type="range" id="cpExtraLosInput" class="editorial-range" min="0" max="3" step="1" value="0">
+            </div>
+          </div>
+
+          <!-- Panel Kanan: Output Biaya vs Klaim -->
+          <div class="sandbox-panel">
+            <div id="cpSimCode" class="eyebrow" style="margin-bottom:4px;">CP-OBG-2026-01 • MODE HARI RAWAT (3 HARI)</div>
+            <h3>Analisis Biaya Paket vs Plafon INA-CBG (KRIS)</h3>
+            <p id="cpSimIcd" class="sandbox-sub mono">ICD-10: O82.0 • ICD-9: 74.1 • INA-CBG: O-6-10-I</p>
+
+            <div class="alloc-result-box">
+              <div class="alloc-bar-label">
+                <span>Rasio Biaya Harapan terhadap Plafon Klaim</span>
+                <strong id="cpSimRatioTxt" class="mono">89,2% dari plafon INA-CBG</strong>
+              </div>
+              <div class="alloc-bar-track">
+                <div id="cpSimRatioBar" class="alloc-bar-fill" style="width:89.2%;"></div>
+              </div>
+            </div>
+
+            <div class="sim-metrics-grid">
+              <div class="sim-metric accent">
+                <span>Expected Unit Cost Paket</span>
+                <strong id="cpSimExpected">Rp 4.863.000</strong>
+              </div>
+              <div class="sim-metric">
+                <span>Worst-Case (100% Kondisional)</span>
+                <strong id="cpSimWorst">Rp 4.899.000</strong>
+              </div>
+              <div class="sim-metric">
+                <span>Plafon Klaim INA-CBG (KRIS)</span>
+                <strong id="cpSimClaim">Rp 5.450.000</strong>
+              </div>
+              <div class="sim-metric accent">
+                <span>Estimasi Margin / Defisit</span>
+                <strong id="cpSimMargin">+ Rp 587.000</strong>
+              </div>
+            </div>
+
+            <div id="cpSimNote" class="alloc-note" style="margin-top:10px;">
+              Antibiotik profilaksis Cefazolin 2 g dosis tunggal (PPRA), mobilisasi dini H2, dan pelepasan kateter &lt;24 jam menjaga LOS tepat 3 hari dengan margin positif terhadap plafon INA-CBG KRIS.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 05: PUSTAKA PANDUAN CP & PORTAL EKOSISTEM ==================== -->
+    <section id="cp-pustaka" class="screen-section surface-canvas screen-final" data-screen-id="cp-pustaka">
+      <div class="container" style="margin:auto;">
+        <div class="screen-top-row" style="margin-bottom:16px; padding-bottom:12px;">
+          <div class="screen-top-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> 05 / Pustaka Metodologi &amp; 9 Dasar Hukum Aktif</div>
+            <h2>Enam bab panduan teknis Clinical Pathway siap akreditasi.</h2>
+            <p>Disusun sebagai acuan bersama KSM, Komite Medik, Komite Keperawatan, Casemix, dan Tim PMKP rumah sakit.</p>
+          </div>
+          <div class="screen-top-actions">
+            <a href="materi-cp.html" class="btn btn-primary btn-sm">
+              <span>Buka Buku Panduan CP (Bab I–VI)</span>
+              <svg class="icon-shift" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="chapter-grid">
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab I — Standar Medis</div>
+              <h3>Hirarki PNPK, PPK &amp; Clinical Pathway</h3>
+              <p>Landasan Permenkes 1438/2010, peran Komite Medik (Permenkes 755/2011), &amp; batas clinical judgment.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-1" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab I →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab II — Akreditasi RS</div>
+              <h3>Standar STARKES TKRS, PMKP 7 &amp; PKPO</h3>
+              <p>Pemilihan 5 CP prioritas (High Volume/Risk/Cost/Problem) &amp; bukti telusur kepatuhan PPA ≥80%.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-2" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab II →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab III — Perancangan</div>
+              <h3>Skema 5 Tahap &amp; Matriks Multi-Profesi</h3>
+              <p>Pemilihan mode Hari/Fase/Jam, 9 domain PPA, serta pembedaan item Wajib vs Kondisional.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-3" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab III →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab IV — Kendali Biaya</div>
+              <h3>Expected Cost, INA-CBG/iDRG &amp; Fornas</h3>
+              <p>Integrasi Unit Cost KMK 346/2025, jembatan LUNIX Cost, serta kepatuhan obat Fornas JKN.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-4" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab IV →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab V — Evaluasi Mutu</div>
+              <h3>Audit Varians EPA &amp; Privasi RM UU PDP</h3>
+              <p>Empat kelompok akar varians (Pasien/Klinisi/Sistem/Keluarga) &amp; pseudonimisasi RM satu arah.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-5" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Baca Bab V →</span></a>
+          </article>
+
+          <article class="chapter-card">
+            <div>
+              <div class="chapter-kicker">Bab VI — Dasar Hukum</div>
+              <h3>9 Regulasi Nasional &amp; Rujukan Ilmiah</h3>
+              <p>UU 17/2023, STARKES 1128/2022, Permenkes 1438/2010, 755/2011, 24/2022, UU PDP, JKN, &amp; EPA.</p>
+            </div>
+            <a href="materi-cp.html#cp-bab-6" class="btn btn-outline-teal btn-sm" style="align-self:flex-start;"><span>Daftar Sumber →</span></a>
+          </article>
+        </div>
+
+        <div class="compact-launch-bar">
+          <div>
+            <h3>Ekosistem Terpadu LUNIX Hospital Suite</h3>
+            <p>Buka workspace <strong>LUNIX Clinical Pathway</strong> untuk alur klinis &amp; STARKES, atau <strong>LUNIX Cost</strong> untuk perhitungan unit cost RS.</p>
+          </div>
+          <div class="closing-actions">
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer" class="btn btn-on-dark">
+              <span>Masuk LUNIX PATHWAY</span>
+              <svg class="icon-launch" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a href="https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec" data-app-link target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+              <span>Buka LUNIX COST ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="screen-footer-inline">
+        <div class="container footer-inner">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="brand-monogram" style="width:26px; height:26px; font-size:11px; border-radius:7px;">LX</span>
+            <span><strong>LUNIX PATHWAY</strong> — Sistem Clinical Pathway, Kendali Biaya JKN &amp; Mutu STARKES</span>
+          </div>
+          <div class="footer-links">
+            <a href="#cp-beranda">Atas ↑</a>
+            <a href="index.html">LUNIX Cost</a>
+            <a href="materi-cp.html">Panduan CP</a>
+            <a href="materi-cp.html#cp-bab-6">Dasar Hukum</a>
+            <a href="https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec" data-cp-link target="_blank" rel="noopener noreferrer">Buka Aplikasi ↗</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

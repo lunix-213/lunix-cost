@@ -6,6 +6,49 @@
   'use strict';
 
   var LUNIX_APP_URL = 'https://script.google.com/macros/s/AKfycbykkz1PVtHNlHadrYf-ifNGJYHnC_OAqMXD625swU4avOIQ37sZK9NsEx2a6QORsk6w/exec';
+  var LUNIX_CP_URL = 'https://script.google.com/macros/s/AKfycbyalqwQ2T_TiJzVb2580nSiqaobZoy9eVL9NxR4b8aa2RdayYzZEz7V33Io-cea0Vjt3w/exec';
+
+  var CP_SIM_MODELS = {
+    SC_ELEKTIF: {
+      code: 'CP-OBG-2026-01 • MODE HARI RAWAT (3 HARI)',
+      title: 'Sectio Caesarea Elektif Tanpa Penyulit',
+      icd: 'ICD-10: O82.0 • ICD-9: 74.1 • INA-CBG: O-6-10-I',
+      targetLos: 3,
+      baseExpectedUc: 4863000,
+      baseWorstUc: 4899000,
+      extraDayCost: 475000,
+      inacbgKris: 5450000,
+      idrgSim: 5680000,
+      fornasPct: 100,
+      note: 'Antibiotik profilaksis Cefazolin 2 g dosis tunggal (PPRA), mobilisasi dini H2, dan pelepasan kateter <24 jam menjaga LOS tepat 3 hari dengan margin positif terhadap plafon INA-CBG KRIS.'
+    },
+    APPENDECTOMY: {
+      code: 'CP-BDH-2026-01 • MODE HARI RAWAT (3 HARI)',
+      title: 'Appendicitis Akut Tanpa Perforasi',
+      icd: 'ICD-10: K35.8 • ICD-9: 47.09 • INA-CBG: K-1-13-I',
+      targetLos: 3,
+      baseExpectedUc: 4679500,
+      baseWorstUc: 4745500,
+      extraDayCost: 475000,
+      inacbgKris: 4970000,
+      idrgSim: 5190000,
+      fornasPct: 100,
+      note: 'Margin terhadap plafon KRIS cukup tipis (+Rp 290.500). Tambahan 1 hari rawat akibat antrean Kamar Operasi (+Rp 475.000) langsung mengubah episode dari surplus menjadi defisit.'
+    },
+    CODE_STROKE: {
+      code: 'CP-SRF-2026-01 • MODE GOLDEN-HOUR (JAM + 5 HARI)',
+      title: 'Code Stroke Iskemik Akut (Trombolisis)',
+      icd: 'ICD-10: I63.9 • ICD-9: 99.10 • INA-CBG: G-4-14-II',
+      targetLos: 5,
+      baseExpectedUc: 7242000,
+      baseWorstUc: 10344000,
+      extraDayCost: 558000,
+      inacbgKris: 8850000,
+      idrgSim: 9400000,
+      fornasPct: 100,
+      note: 'Alteplase (r-tPA) bersifat kondisional (estimasi 40% kandidat onset <4,5 jam). Protokol Door-to-CT <=25 menit & Door-to-Needle <=60 menit menentukan keselamatan pasien dan kendali LOS Unit Stroke.'
+    }
+  };
 
   // Verified Golden Dataset #1 (Total Hospital Cost = Rp 800.000.000)
   // S1 Manajemen = 100 Jt, S2 IPS-RS = 60 Jt, P1 Rawat Jalan = 200 Jt, P2 Rawat Inap = 440 Jt
@@ -47,6 +90,12 @@
       links[i].setAttribute('href', LUNIX_APP_URL);
       links[i].setAttribute('target', '_blank');
       links[i].setAttribute('rel', 'noopener noreferrer');
+    }
+    var cpLinks = document.querySelectorAll('[data-cp-link]');
+    for (var j = 0; j < cpLinks.length; j++) {
+      cpLinks[j].setAttribute('href', LUNIX_CP_URL);
+      cpLinks[j].setAttribute('target', '_blank');
+      cpLinks[j].setAttribute('rel', 'noopener noreferrer');
     }
   }
 
@@ -279,12 +328,81 @@
     syncActiveScreen();
   }
 
+  function initCpPackageSimulator() {
+    var tabs = document.querySelectorAll('[data-cp-sim-key]');
+    var extraSlider = document.getElementById('cpExtraLosInput');
+    if (!tabs.length) return;
+
+    var curKey = 'SC_ELEKTIF';
+    var codeEl = document.getElementById('cpSimCode');
+    var icdEl = document.getElementById('cpSimIcd');
+    var expEl = document.getElementById('cpSimExpected');
+    var worstEl = document.getElementById('cpSimWorst');
+    var claimEl = document.getElementById('cpSimClaim');
+    var marginEl = document.getElementById('cpSimMargin');
+    var extraValEl = document.getElementById('cpExtraLosVal');
+    var barEl = document.getElementById('cpSimRatioBar');
+    var ratioTxtEl = document.getElementById('cpSimRatioTxt');
+    var noteEl = document.getElementById('cpSimNote');
+
+    function render() {
+      var m = CP_SIM_MODELS[curKey] || CP_SIM_MODELS.SC_ELEKTIF;
+      var extraDays = extraSlider ? (Number(extraSlider.value) || 0) : 0;
+      var actualLos = m.targetLos + extraDays;
+      var totalExp = m.baseExpectedUc + (extraDays * m.extraDayCost);
+      var totalWorst = m.baseWorstUc + (extraDays * m.extraDayCost);
+      var margin = m.inacbgKris - totalExp;
+      var ratioPct = m.inacbgKris > 0 ? Math.round((totalExp / m.inacbgKris) * 1000) / 10 : 0;
+
+      for (var i = 0; i < tabs.length; i++) {
+        var active = tabs[i].getAttribute('data-cp-sim-key') === curKey;
+        tabs[i].classList.toggle('active', active);
+        tabs[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+
+      if (codeEl) codeEl.textContent = m.code;
+      if (icdEl) icdEl.textContent = m.icd;
+      if (extraValEl) {
+        extraValEl.textContent = extraDays === 0
+          ? ('Tepat Target (' + actualLos + ' hari)')
+          : ('+' + extraDays + ' hari varians (Total ' + actualLos + ' hari)');
+      }
+      if (expEl) expEl.textContent = formatRupiah(totalExp);
+      if (worstEl) worstEl.textContent = formatRupiah(totalWorst);
+      if (claimEl) claimEl.textContent = formatRupiah(m.inacbgKris);
+      if (marginEl) {
+        marginEl.textContent = (margin >= 0 ? '+ ' : '− ') + formatRupiah(Math.abs(margin));
+        marginEl.style.color = margin >= 0 ? '#059669' : '#BE123C';
+      }
+      if (ratioTxtEl) ratioTxtEl.textContent = ratioPct.toFixed(1).replace('.', ',') + '% dari plafon INA-CBG';
+      if (barEl) {
+        barEl.style.width = Math.min(100, ratioPct).toFixed(1) + '%';
+        barEl.style.background = ratioPct > 100 ? '#BE123C' : (ratioPct > 88 ? '#D97706' : '#0F766E');
+      }
+      if (noteEl) {
+        noteEl.textContent = extraDays === 0
+          ? m.note
+          : ('Tambahan ' + extraDays + ' hari rawat menambah beban akomodasi sebesar ' + formatRupiah(extraDays * m.extraDayCost) + '. ' + (margin < 0 ? 'Episode berubah menjadi DEFISIT sebesar ' + formatRupiah(Math.abs(margin)) + ' terhadap plafon INA-CBG KRIS.' : 'Margin klaim menyusut menjadi ' + formatRupiah(margin) + '.'));
+      }
+    }
+
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener('click', function () {
+        curKey = this.getAttribute('data-cp-sim-key');
+        render();
+      });
+    }
+    if (extraSlider) extraSlider.addEventListener('input', render);
+    render();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     bindAppLinks();
     initMobileNav();
     initReadingProgress();
     initOverheadSimulator();
     initBorNormativeSimulator();
+    initCpPackageSimulator();
     initScrollSpyToc();
     initScreenRailSpy();
     initDataSourcingFilter();
